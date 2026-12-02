@@ -52,8 +52,8 @@ export default function Different() {
       <div className="wrap">
         <div className="sec-head">
           <div className="eyebrow">How we&apos;re different</div>
-          <h2>A better deal than traditional wealth management.</h2>
-          <p>The same depth of advice, built around you instead of the size of your portfolio.</p>
+          <h2>Wealth management, rebuilt around you.</h2>
+          <p>Advice on every part of your financial life, from a fiduciary with nothing to sell, on your schedule.</p>
         </div>
 
         <div className="diff" role="table" aria-label="Arc Planning compared with traditional wealth management">
