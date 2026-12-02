@@ -79,20 +79,6 @@ export default function RetirementPage() {
         </div>
       </section>
 
-      <section className="section band-teal grain arcs svc-section">
-        <div className="wrap svc-split">
-          <div>
-            <div className="eyebrow">How your savings are invested</div>
-            <h2>Simple, low cost, and diversified around the world.</h2>
-          </div>
-          <div className="svc-points">
-            <p><b>Simple first.</b> A small number of broad funds instead of dozens of products. Easy to understand, easy to keep on track.</p>
-            <p><b>Low cost.</b> We favor low-fee index funds, so more of your return stays with you.</p>
-            <p><b>Diversified around the world.</b> Spread across the U.S. and international markets, not tied to any one country&apos;s economy.</p>
-            <p><b>Matched to your timeline.</b> Money you&apos;ll need in the next few years stays steady. Money for later is invested to grow.</p>
-          </div>
-        </div>
-      </section>
     </ServiceShell>
   );
 }
