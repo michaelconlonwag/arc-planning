@@ -10,6 +10,7 @@ export default function SiteNav() {
           <a href="/#how">How it works</a>
           <a href="/#different">Why Arc</a>
           <a href="/#included">What&apos;s included</a>
+          <a href="/#team">Team</a>
           <a href="/#pricing">Pricing</a>
           <a href="/#faq">FAQ</a>
         </div>
