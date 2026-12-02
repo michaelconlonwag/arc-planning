@@ -9,7 +9,7 @@ export default function ServiceShell({ eyebrow, title, lead, children }: {
   return (
     <>
       <SiteNav />
-      <header className="svc-hero grain">
+      <header className="svc-hero band-sand grain">
         <div className="wrap">
           <Link href="/#included" className="svc-back">← All services</Link>
           <div className="eyebrow">{eyebrow}</div>

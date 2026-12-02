@@ -79,7 +79,7 @@ export default function InvestmentsPage() {
         </div>
       </section>
 
-      <section className="section band-teal grain arcs svc-section">
+      <section className="section dark grain arcs svc-section">
         <div className="wrap svc-split">
           <div>
             <div className="eyebrow">Every account</div>

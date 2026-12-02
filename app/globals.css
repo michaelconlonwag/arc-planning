@@ -10,7 +10,6 @@
   --mint: #8dbfb9;      /* soft accent for charts */
   --ivory: #f6f3ec;     /* page background */
   --sand: #ede8dc;      /* warmer alternate background */
-  --mist: #dfecea;      /* soft teal tint background */
   --muted: #5c6b69;     /* secondary text */
   --line: rgba(18, 43, 42, 0.12);
   --serif: "Fraunces", Georgia, serif;
@@ -88,15 +87,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .arcs > .wrap { position: relative; z-index: 1; }
 .arcs.left::after { right: auto; left: -420px; bottom: auto; top: -480px; }
 
-.band-teal { background-color: var(--teal); color: var(--ivory); }
-.band-teal .eyebrow { color: var(--gold); }
-.band-teal .sec-head p { color: #cfe3e0; }
-.band-teal .step { background: rgba(246, 243, 236, 0.06); border-color: rgba(246, 243, 236, 0.18); }
-.band-teal .step p { color: #cfe3e0; }
+.dark .step { background: rgba(246, 243, 236, 0.05); border-color: rgba(246, 243, 236, 0.14); }
+.dark .step p { color: #a9bab8; }
 .band-sand { background-color: var(--sand); }
-.band-mist { background-color: var(--mist); }
-.arcs.on-light::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900' fill='none'%3E%3Ccircle cx='450' cy='450' r='440' stroke='%230E5E5A' stroke-opacity='.10'/%3E%3Ccircle cx='450' cy='450' r='360' stroke='%230E5E5A' stroke-opacity='.08'/%3E%3Ccircle cx='450' cy='450' r='280' stroke='%23D9A441' stroke-opacity='.35'/%3E%3Ccircle cx='450' cy='450' r='200' stroke='%230E5E5A' stroke-opacity='.06'/%3E%3C/svg%3E") center/contain no-repeat; }
-.band-mist .feature { border-color: rgba(14, 94, 90, 0.10); box-shadow: 0 1px 0 rgba(14, 94, 90, 0.04); }
 .band-ink { background-color: var(--ink); color: var(--ivory); }
 
 /* ---------- Sections ---------- */
@@ -241,7 +234,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .svc-split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .svc-split h2 { font-size: clamp(30px, 3.6vw, 42px); margin: 10px 0 18px; }
 .svc-split p { color: var(--muted); font-size: 16.5px; margin-bottom: 14px; max-width: 500px; }
-.band-teal .svc-split p { color: #cfe3e0; }
+.dark .svc-split p { color: #a9bab8; }
 .svc-tag { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; font-weight: 500; color: var(--teal); }
 .svc-tag::before { content: ""; width: 18px; height: 1.5px; background: var(--gold); }
 .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -325,7 +318,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .acct-tag { margin-left: auto; white-space: nowrap; flex: none; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 99px; background: rgba(217, 164, 65, 0.16); color: #7a5712; text-align: right; }
 .acct-tag.on { background: rgba(14, 94, 90, 0.1); color: var(--teal); }
 .pill.warn-pill { background: rgba(217, 164, 65, 0.18); color: #7a5712; }
-.band-teal .dash { color: var(--ink); }
+.dark .dash { color: var(--ink); }
 @media (max-width: 520px) { .rs-years { grid-template-columns: repeat(3, 1fr); } }
 
 /* Insurance visuals */
