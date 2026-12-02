@@ -4,7 +4,7 @@ const FEATURES = [
   { title: "Retirement", body: "When you can retire, how much to save, and how to draw income efficiently.", icon: <svg {...ICON}><path d="M4 22 A10 10 0 0 1 24 22" /><path d="M14 22 L19 14" /></svg> },
   { title: "Tax planning", body: "Roth conversions, account location, and strategies to keep more of what you earn.", icon: <svg {...ICON}><rect x="5" y="4" width="18" height="20" rx="2" /><path d="M9 10h10M9 15h10M9 20h6" /></svg> },
   { title: "Investments", body: "Goals-driven portfolios we can manage for you, plus recommendations for every account, including your 401(k).", icon: <svg {...ICON}><path d="M4 24V12M11 24V6M18 24V15M25 24V9" /></svg> },
-  { title: "Insurance", body: "Life, disability, and liability coverage reviewed so the right protection is in place.", icon: <svg {...ICON}><path d="M14 4 L23 8 V14 C23 19 19 23 14 25 C9 23 5 19 5 14 V8 Z" /></svg> },
+  { title: "Insurance", body: "Life, disability, and liability coverage reviewed so the right protection is in place. We don't sell insurance or earn commissions, so our only goal is getting you the right coverage.", icon: <svg {...ICON}><path d="M14 4 L23 8 V14 C23 19 19 23 14 25 C9 23 5 19 5 14 V8 Z" /></svg> },
   { title: "Estate", body: "Beneficiaries, wills, and trusts reviewed and coordinated with your attorney.", icon: <svg {...ICON}><path d="M5 12 L14 5 L23 12 V24 H5 Z" /><path d="M11 24v-7h6v7" /></svg> },
   { title: "Cash flow and goals", body: "Budgeting, debt payoff, college savings, and big purchases, all mapped out.", icon: <svg {...ICON}><circle cx="14" cy="14" r="10" /><path d="M14 8v6l4 3" /></svg> },
 ];
