@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const ICON = { width: 28, height: 28, fill: "none", stroke: "#0E5E5A", strokeWidth: 1.6 } as const;
+const ICON = { width: 28, height: 28, fill: "none", stroke: "#D9A441", strokeWidth: 1.6 } as const;
 
 // Each service card. Add `href` once that service has its own page.
 const SERVICES = [
@@ -14,7 +14,7 @@ const SERVICES = [
 
 export default function Included() {
   return (
-    <section id="included" className="section">
+    <section id="included" className="section dark grain arcs left">
       <div className="wrap">
         <div className="sec-head">
           <div className="eyebrow">What&apos;s included</div>

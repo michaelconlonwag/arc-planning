@@ -119,6 +119,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .feature-more span { transition: transform 0.25s ease; }
 .feature.is-link:hover .feature-more span { transform: translateX(4px); }
 .feature.is-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.dark .feature { background: rgba(246, 243, 236, 0.04); border-color: rgba(246, 243, 236, 0.12); }
+.dark .feature:hover { background: rgba(246, 243, 236, 0.08); border-color: rgba(217, 164, 65, 0.6); box-shadow: 0 26px 44px -26px rgba(0, 0, 0, 0.6); }
+.dark .feature p { color: #a9bab8; }
+.dark .feature-more { color: var(--gold); }
 @media (prefers-reduced-motion: reduce) { .feature, .feature svg, .feature-more span { transition: none; } .feature:hover { transform: none; } }
 
 /* ---------- How we're different ---------- */
