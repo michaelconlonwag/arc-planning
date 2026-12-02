@@ -352,6 +352,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .am-cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
 .am-panel { border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
 .am-ph { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.am-report { margin-bottom: 12px; }
+.cf-narrow { display: none; }
+@media (max-width: 700px) { .cf-wide { display: none; } .cf-narrow { display: block; } }
+.am-ph-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.am-ph-row .am-ph { margin-bottom: 0; }
 .todo { list-style: none; display: grid; gap: 4px; }
 .todo li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--ivory); }
 .todo b { display: block; font-size: 14px; font-weight: 500; }

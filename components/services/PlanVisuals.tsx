@@ -1,4 +1,5 @@
 // Sample screens for the "Your plan, always current" page.
+import CashFlowChart from "@/components/marketing/CashFlowChart";
 
 const TODO = [
   { t: "Update beneficiaries on your Roth IRA", note: "Done Nov 14", done: true },
@@ -21,6 +22,20 @@ export function DashboardMock() {
           <div><small>Retirement at 62</small><b>On track</b><span>Spending covered through 90</span></div>
           <div><small>Goals</small><b>4 of 5 on pace</b><span>Lake house needs attention</span></div>
           <div><small>Next meeting</small><b>Jan 14</b><span>Annual plan refresh</span></div>
+        </div>
+        <div className="am-panel am-report">
+          <div className="am-ph-row">
+            <div className="am-ph">Retirement cash flow · Ages 62–90</div>
+            <div className="pill">Spending goal covered</div>
+          </div>
+          <div className="cf-wide"><CashFlowChart wide /></div>
+          <div className="cf-narrow"><CashFlowChart /></div>
+          <div className="legend">
+            <span><i style={{ background: "#0E5E5A" }} />Portfolio</span>
+            <span><i style={{ background: "#D9A441" }} />Social Security</span>
+            <span><i style={{ background: "#8DBFB9" }} />Part-time income</span>
+            <span><i className="ln" />Spending goal</span>
+          </div>
         </div>
         <div className="am-cols">
           <div className="am-panel">

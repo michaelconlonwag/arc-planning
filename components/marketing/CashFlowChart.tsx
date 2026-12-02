@@ -3,7 +3,8 @@
 
 const COLORS = { portfolio: "#0E5E5A", socialSecurity: "#D9A441", partTime: "#8DBFB9" };
 
-export default function CashFlowChart() {
+export default function CashFlowChart({ wide = false }: { wide?: boolean }) {
+  const W = wide ? 820 : 400;
   const ages: number[] = [];
   for (let a = 62; a <= 90; a += 2) ages.push(a);
 
@@ -15,7 +16,8 @@ export default function CashFlowChart() {
     return { age, need, partTime, socialSecurity, portfolio: need - partTime - socialSecurity };
   });
 
-  const base = 175, k = 0.95, x0 = 44, step = 23.5, w = 15;
+  const base = 175, k = 0.95, x0 = 44;
+  const step = (W - x0 - 4) / 15, w = step * 0.64;
   const linePoints = rows.map((r, i) => [x0 + i * step + w / 2, base - r.need * k - 4]);
   const first = linePoints[0], last = linePoints[linePoints.length - 1];
   const path =
@@ -24,12 +26,12 @@ export default function CashFlowChart() {
     ` L${last[0] + 6} ${last[1] - 0.5}`;
 
   return (
-    <svg viewBox="0 0 400 200" width="100%" style={{ display: "block", margin: "6px 0 10px" }} role="img" aria-label="Sample retirement cash flow from age 62 to 90">
+    <svg viewBox={`0 0 ${W} 200`} width="100%" style={{ display: "block", margin: "6px 0 10px" }} role="img" aria-label="Sample retirement cash flow from age 62 to 90">
       {[0, 50, 100, 150].map((v) => {
         const y = base - v * k;
         return (
           <g key={v}>
-            <line x1={x0 - 6} x2={396} y1={y} y2={y} stroke="rgba(18,43,42,.08)" />
+            <line x1={x0 - 6} x2={W - 4} y1={y} y2={y} stroke="rgba(18,43,42,.08)" />
             <text x={x0 - 10} y={y + 4} textAnchor="end" fontSize="10" fill="#5C6B69">${v}{v ? "k" : ""}</text>
           </g>
         );
