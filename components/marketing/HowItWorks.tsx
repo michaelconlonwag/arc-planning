@@ -1,6 +1,6 @@
 const STEPS = [
   { n: "01", title: "Share your picture", body: "Add your accounts, upload a few documents, and tell us your goals, all online in under an hour. Your planner reviews everything before you meet." },
-  { n: "02", title: "Meet your planner", body: "One focused video meeting to confirm your spending, walk through your plan, and get specific recommendations for every account. Not happy after it? Your first month is refunded." },
+  { n: "02", title: "Meet your planner", body: "One focused video meeting to confirm your goals, walk through your plan, and get specific recommendations for every piece of your financial life. Not happy after it? Your first month is refunded." },
   { n: "03", title: "Put it to work", body: "Follow your personal action checklist, or let us manage your investments for you. Your planner keeps your plan current and is a message away." },
 ];
 
