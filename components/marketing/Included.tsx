@@ -11,7 +11,7 @@ const FEATURES = [
 
 export default function Included() {
   return (
-    <section id="included" className="section dark">
+    <section id="included" className="section dark grain arcs left">
       <div className="wrap">
         <div className="sec-head">
           <div className="eyebrow">What&apos;s included</div>

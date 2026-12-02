@@ -3,7 +3,7 @@ import Logo from "@/components/Logo";
 
 export function ClosingCta() {
   return (
-    <section className="section" style={{ paddingTop: 20 }}>
+    <section className="section">
       <div className="wrap">
         <div className="cta">
           <h2>Start your arc.</h2>
@@ -17,10 +17,10 @@ export function ClosingCta() {
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer grain">
       <div className="wrap">
         <div className="foot-top">
-          <Logo size={30} />
+          <Logo size={30} tone="dark" />
           <div className="foot-links">
             <a href="#">Form ADV</a><a href="#">Form CRS</a><a href="#">Privacy</a><a href="#">Contact</a>
           </div>

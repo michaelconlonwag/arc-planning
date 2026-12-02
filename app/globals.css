@@ -9,6 +9,7 @@
   --gold: #d9a441;      /* accent */
   --mint: #8dbfb9;      /* soft accent for charts */
   --ivory: #f6f3ec;     /* page background */
+  --sand: #ede8dc;      /* warmer alternate background */
   --muted: #5c6b69;     /* secondary text */
   --line: rgba(18, 43, 42, 0.12);
   --serif: "Fraunces", Georgia, serif;
@@ -48,7 +49,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .nav-links a:hover { color: var(--ink); }
 
 /* ---------- Hero ---------- */
-.hero { padding: 90px 0 160px; position: relative; overflow: hidden; }
+.hero { padding: 90px 0 140px; position: relative; overflow: hidden; }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 60px; align-items: center; }
 .hero h1 { font-size: clamp(44px, 6vw, 72px); margin: 18px 0 22px; }
 .hero h1 em { font-style: italic; color: var(--teal); }
@@ -76,6 +77,24 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .float b { display: block; font-weight: 500; margin-bottom: 2px; }
 .float span { color: #a9bab8; }
 
+/* ---------- Section colors and texture ---------- */
+/* Fine paper grain, layered on any band */
+.grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.17 0 0 0 0 0.16 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* Large concentric arcs, the brand motif, in a corner of dark bands */
+.arcs { position: relative; overflow: hidden; }
+.arcs::after { content: ""; position: absolute; width: 900px; height: 900px; right: -380px; bottom: -520px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900' fill='none'%3E%3Ccircle cx='450' cy='450' r='440' stroke='%23F6F3EC' stroke-opacity='.10'/%3E%3Ccircle cx='450' cy='450' r='360' stroke='%23F6F3EC' stroke-opacity='.08'/%3E%3Ccircle cx='450' cy='450' r='280' stroke='%23D9A441' stroke-opacity='.22'/%3E%3Ccircle cx='450' cy='450' r='200' stroke='%23F6F3EC' stroke-opacity='.06'/%3E%3C/svg%3E") center/contain no-repeat; }
+.arcs > .wrap { position: relative; z-index: 1; }
+.arcs.left::after { right: auto; left: -420px; bottom: auto; top: -480px; }
+
+.band-teal { background-color: var(--teal); color: var(--ivory); }
+.band-teal .eyebrow { color: var(--gold); }
+.band-teal .sec-head p { color: #cfe3e0; }
+.band-teal .step { background: rgba(246, 243, 236, 0.06); border-color: rgba(246, 243, 236, 0.18); }
+.band-teal .step p { color: #cfe3e0; }
+.band-sand { background-color: var(--sand); }
+.band-ink { background-color: var(--ink); color: var(--ivory); }
+
 /* ---------- Sections ---------- */
 .section { padding: 100px 0; }
 .sec-head { max-width: 640px; margin-bottom: 56px; }
@@ -88,7 +107,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .step h3 { font-size: 24px; margin-bottom: 10px; }
 .step p { color: var(--muted); font-size: 15px; }
 
-.dark { background: var(--ink); color: var(--ivory); }
+.dark { background-color: var(--ink); color: var(--ivory); }
 .dark .eyebrow { color: var(--gold); }
 .dark .sec-head p { color: #a9bab8; }
 .features { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(246, 243, 236, 0.12); border-left: 1px solid rgba(246, 243, 236, 0.12); }
@@ -171,8 +190,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .cta .btn { background: var(--ivory); color: var(--ink); }
 .cta .btn:hover { background: #fff; }
 
-.footer { padding: 60px 0 40px; font-size: 13px; color: var(--muted); }
-.foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding-bottom: 30px; border-bottom: 1px solid var(--line); margin-bottom: 24px; flex-wrap: wrap; }
+.footer { padding: 64px 0 44px; font-size: 13px; color: #a9bab8; background-color: var(--ink); }
+.footer .logo { color: var(--ivory); }
+.footer .logo span { color: #a9bab8; }
+.footer a:hover { color: var(--ivory); }
+.foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding-bottom: 30px; border-bottom: 1px solid rgba(246, 243, 236, 0.14); margin-bottom: 24px; flex-wrap: wrap; }
 .foot-links { display: flex; gap: 28px; }
 .disclose { font-size: 12px; line-height: 1.7; max-width: 900px; }
 

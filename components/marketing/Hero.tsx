@@ -3,7 +3,7 @@ import CashFlowChart from "./CashFlowChart";
 
 export default function Hero() {
   return (
-    <header className="hero">
+    <header className="hero grain">
       <svg className="bg-arc" viewBox="0 0 760 760" fill="none" aria-hidden="true">
         <circle cx="380" cy="380" r="300" stroke="#0E5E5A" strokeOpacity=".12" />
         <circle cx="380" cy="380" r="220" stroke="#0E5E5A" strokeOpacity=".1" />
