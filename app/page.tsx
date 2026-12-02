@@ -14,9 +14,9 @@ export default function HomePage() {
       <SiteNav />
       <Hero />
       <HowItWorks />
-      <Different />
       <Included />
       <Team />
+      <Different />
       <Pricing />
       <Faq />
       <ClosingCta />

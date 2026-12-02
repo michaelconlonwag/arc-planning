@@ -48,7 +48,7 @@ const ROWS = [
 
 export default function Different() {
   return (
-    <section id="different" className="section">
+    <section id="different" className="section dark grain arcs left">
       <div className="wrap">
         <div className="sec-head">
           <div className="eyebrow">How we&apos;re different</div>
