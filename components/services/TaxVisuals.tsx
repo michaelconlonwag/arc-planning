@@ -70,3 +70,30 @@ export function HarvestFeed() {
     </div>
   );
 }
+
+const FILING = [
+  { label: "Documents gathered", note: "Pulled from what you've already shared in your plan", state: "done" },
+  { label: "Flat-fee quote sent", note: "Based on last year's return and any changes", state: "done" },
+  { label: "Prepared by a licensed tax pro", note: "A CPA or enrolled agent through Taxfyle", state: "now" },
+  { label: "Reviewed and e-filed", note: "You approve before anything is filed", state: "next" },
+];
+
+export function TaxFilingCard() {
+  return (
+    <div className="dash">
+      <div className="dash-top">
+        <div className="t">Tax filing · 2026 return</div>
+        <div className="pill">In progress</div>
+      </div>
+      <ol className="track">
+        {FILING.map((f) => (
+          <li key={f.label} className={f.state}>
+            <span className="track-dot" aria-hidden="true" />
+            <span><b>{f.label}</b><small>{f.note}</small></span>
+          </li>
+        ))}
+      </ol>
+      <div className="pc-note">Sample</div>
+    </div>
+  );
+}

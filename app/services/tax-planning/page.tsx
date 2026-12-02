@@ -1,5 +1,5 @@
 import ServiceShell from "@/components/services/ServiceShell";
-import { RothConversionCard, AssetLocationCard, HarvestFeed } from "@/components/services/TaxVisuals";
+import { RothConversionCard, AssetLocationCard, HarvestFeed, TaxFilingCard } from "@/components/services/TaxVisuals";
 
 export const metadata = {
   title: "Tax planning | Arc Planning",
@@ -61,11 +61,32 @@ export default function TaxPlanningPage() {
         </div>
       </section>
 
+      <section className="section band-sand grain svc-section">
+        <div className="wrap svc-split">
+          <div>
+            <div className="eyebrow">Optional add-on</div>
+            <h2>Want your taxes filed, too?</h2>
+            <p>
+              Add tax preparation and we&apos;ll have your return prepared and filed by a licensed CPA or enrolled agent
+              through our partner, Taxfyle.
+            </p>
+            <p>
+              Most of your documents are already in your plan, so there&apos;s little to gather. Each tax season you&apos;ll
+              get a flat-fee quote based on last year&apos;s return and any changes, and nothing is filed until you approve it.
+            </p>
+            <div className="svc-tag">What you&apos;ll see in your plan</div>
+          </div>
+          <TaxFilingCard />
+        </div>
+      </section>
+
       <section className="svc-fine">
         <div className="wrap">
           <p>
             Tax planning is based on current tax law and your situation, and works best alongside your tax
-            professional. Examples are for illustration only. [Placeholder: final wording to be reviewed by compliance counsel.]
+            professional. Tax preparation is provided by Taxfyle, an independent company, for a separate fee.
+            Examples are for illustration only. [Placeholder: final wording, including any compensation
+            arrangement with Taxfyle, to be reviewed by compliance counsel.]
           </p>
         </div>
       </section>
