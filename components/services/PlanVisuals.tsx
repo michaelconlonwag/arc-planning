@@ -61,31 +61,6 @@ export function DashboardMock() {
   );
 }
 
-export function ChecklistCard() {
-  const done = TODO.filter((x) => x.done).length;
-  return (
-    <div className="dash">
-      <div className="dash-top">
-        <div className="t">What to do next</div>
-        <div className="pill">{done} of {TODO.length} done</div>
-      </div>
-      <div className="rs-bar" style={{ marginBottom: 14 }} aria-hidden="true">
-        <i className="stocks" style={{ width: `${(done / TODO.length) * 100}%` }} />
-        <i style={{ flex: 1, background: "rgba(18,43,42,.08)" }} />
-      </div>
-      <ul className="todo">
-        {TODO.map((x) => (
-          <li key={x.t} className={x.done ? "done" : ""}>
-            <span className="todo-box" aria-hidden="true" />
-            <span><b>{x.t}</b><small>{x.note}</small></span>
-          </li>
-        ))}
-      </ul>
-      <div className="pc-note">Sample</div>
-    </div>
-  );
-}
-
 export function MessagesCard() {
   return (
     <div className="dash">
@@ -102,3 +77,38 @@ export function MessagesCard() {
 }
 
 export const LIFE_CHANGES = ["New job", "New baby", "Getting married", "Inheritance", "Buying a home", "Retiring sooner", "Selling a business", "Moving states"];
+
+const GOALS = [
+  { name: "Retire at 62", meta: "$8,500 a month through age 90", pri: "Need", pct: 100, saved: "Spending fully covered", ok: true },
+  { name: "College · Ava", meta: "2032 · $35,000 a year for 4 years", pri: "Want", pct: 41, saved: "$58,000 of $140,000", ok: true },
+  { name: "College · Leo", meta: "2035 · $35,000 a year for 4 years", pri: "Want", pct: 18, saved: "$25,000 of $140,000", ok: true },
+  { name: "Lake house", meta: "2029 · $100,000 down payment", pri: "Wish", pct: 22, saved: "$22,000 of $100,000", ok: false, note: "Add $350 a month" },
+  { name: "New car", meta: "Every 8 years · $45,000", pri: "Want", pct: 60, saved: "$27,000 of $45,000", ok: true },
+];
+const PRI_COLOR: Record<string, string> = { Need: "#0E5E5A", Want: "#D9A441", Wish: "#8DBFB9" };
+
+export function GoalsCard() {
+  const onPace = GOALS.filter((g) => g.ok).length;
+  return (
+    <div className="dash">
+      <div className="dash-top">
+        <div className="t">Your goals</div>
+        <div className="pill">{onPace} of {GOALS.length} on pace</div>
+      </div>
+      <ul className="goal-list">
+        {GOALS.map((g) => (
+          <li key={g.name}>
+            <div className="gl-top">
+              <span className="gl-name"><i style={{ background: PRI_COLOR[g.pri] }} />{g.name}<em>{g.pri}</em></span>
+              <span className={"acct-tag" + (g.ok ? " on" : "")}>{g.ok ? "On pace" : g.note}</span>
+            </div>
+            <div className="gl-meta">{g.meta}</div>
+            <div className="gl-bar"><i style={{ width: `${g.pct}%`, background: g.ok ? "#0E5E5A" : "#D9A441" }} /></div>
+            <div className="gl-saved">{g.saved}</div>
+          </li>
+        ))}
+      </ul>
+      <div className="pc-note">Sample</div>
+    </div>
+  );
+}

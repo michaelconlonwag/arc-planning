@@ -1,5 +1,5 @@
 import ServiceShell from "@/components/services/ServiceShell";
-import { DashboardMock, ChecklistCard, MessagesCard, LIFE_CHANGES } from "@/components/services/PlanVisuals";
+import { DashboardMock, GoalsCard, MessagesCard, LIFE_CHANGES } from "@/components/services/PlanVisuals";
 
 export const metadata = {
   title: "Your plan, always current | Arc Planning",
@@ -22,15 +22,16 @@ export default function YourPlanPage() {
 
       <section className="section band-sand grain svc-section">
         <div className="wrap svc-split reverse">
-          <ChecklistCard />
+          <GoalsCard />
           <div>
-            <div className="eyebrow">Your checklist</div>
-            <h2>Always know what to do next.</h2>
+            <div className="eyebrow">Your goals</div>
+            <h2>Every goal, at a glance.</h2>
             <p>
-              Every recommendation from your planner becomes a clear step on your checklist, with why it matters and
-              how to do it.
+              Retirement, college, a lake house, a new car. Each goal shows what you&apos;ve saved, when you&apos;ll
+              need it, and whether you&apos;re on pace.
             </p>
-            <p>Check things off as you go. Your planner sees your progress and follows up, so good intentions actually get done.</p>
+            <p>If something falls behind, you&apos;ll see it right away, along with what it would take to get back on track.</p>
+            <div className="svc-tag">What you&apos;ll see in your plan</div>
           </div>
         </div>
       </section>
