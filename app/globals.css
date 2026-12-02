@@ -40,9 +40,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .btn-block { width: 100%; justify-content: center; }
 
 .logo { display: flex; align-items: center; gap: 10px; }
-.wordmark { display: inline-flex; align-items: baseline; gap: 7px; line-height: 1; }
-.wm-arc { font-family: var(--serif); font-size: 25px; letter-spacing: -0.01em; color: var(--ink); }
-.wm-planning { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.wm-arc { font-family: var(--serif); font-size: 27px; line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
 
 /* ---------- Nav ---------- */
 .nav { position: sticky; top: 0; z-index: 10; background: rgba(246, 243, 236, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
@@ -194,7 +192,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 
 .footer { padding: 64px 0 44px; font-size: 13px; color: #a9bab8; background-color: var(--ink); }
 .footer .wm-arc { color: var(--ivory); }
-.footer .wm-planning { color: #a9bab8; }
 .footer a:hover { color: var(--ivory); }
 .foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding-bottom: 30px; border-bottom: 1px solid rgba(246, 243, 236, 0.14); margin-bottom: 24px; flex-wrap: wrap; }
 .foot-links { display: flex; gap: 28px; }

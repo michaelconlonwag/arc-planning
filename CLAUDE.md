@@ -10,7 +10,7 @@ The owner is not a developer: explain changes in plain language, go step by step
 ## Brand (keep exactly)
 - Colors: ink #122B2A, teal #0E5E5A (primary), teal hover #0B4B48, gold #D9A441 (accent), mint #8DBFB9, ivory #F6F3EC (background), muted #5C6B69
 - Fonts: Fraunces (headings, serif, weight 400), Inter (body)
-- Logo: teal arc with a gold dot (mint arc on dark backgrounds), "Arc" in Fraunces + "PLANNING" in small, letter-spaced Inter caps, muted, sharing a baseline
+- Logo: teal arc with a gold dot (mint arc on dark backgrounds) + "Arc" in Fraunces. The word "Planning" is not in the logo; the full name "Arc Planning" appears in page titles, copy, and legal text.
 - Voice: plain, warm, no jargon. Emphasize a real, dedicated human planner. Don't say "goals-based" to clients.
 
 ## Business rules

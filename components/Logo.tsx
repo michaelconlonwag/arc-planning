@@ -14,10 +14,7 @@ export default function Logo({ size = 34, tone = "light" }: { size?: number; ton
   return (
     <Link href="/" className="logo" aria-label="Arc Planning home">
       <ArcMark width={size} tone={tone} />
-      <span className="wordmark">
-        <span className="wm-arc">Arc</span>
-        <span className="wm-planning">Planning</span>
-      </span>
+      <span className="wm-arc">Arc</span>
     </Link>
   );
 }
