@@ -48,10 +48,11 @@ export default function EstatePage() {
       <section className="section svc-section">
         <div className="wrap svc-split">
           <div>
-            <div className="eyebrow">Wills and trusts</div>
+            <div className="eyebrow">Wills and trusts · Optional add-on</div>
             <h2>Your estate plan, done online.</h2>
             <p>
-              Through our partner, EncorEstate Plans, you answer guided questions online and your will or trust is
+              When you&apos;re ready for a will or trust, we can have it prepared through our partner, EncorEstate
+              Plans, for a separate one-time fee. You answer guided questions online and your documents are
               prepared for your state. Every document is reviewed by estate planning specialists, and an attorney is
               available if your situation needs one.
             </p>
@@ -69,8 +70,9 @@ export default function EstatePage() {
         <div className="wrap">
           <p>
             Arc Planning is not a law firm and does not provide legal advice. Estate documents are prepared through
-            EncorEstate Plans, an independent company. Examples are for illustration only. [Placeholder: final
-            wording, including any cost for estate documents, to be reviewed by compliance counsel.]
+            EncorEstate Plans, an independent company, for a separate fee not included in your monthly planning fee.
+            Examples are for illustration only. [Placeholder: final wording, including any compensation
+            arrangement with EncorEstate Plans, to be reviewed by compliance counsel.]
           </p>
         </div>
       </section>
