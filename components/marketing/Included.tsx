@@ -14,7 +14,7 @@ const SERVICES = [
 
 export default function Included() {
   return (
-    <section id="included" className="section">
+    <section id="included" className="section band-mist grain arcs on-light">
       <div className="wrap">
         <div className="sec-head">
           <div className="eyebrow">What&apos;s included</div>

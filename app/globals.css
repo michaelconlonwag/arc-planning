@@ -10,6 +10,7 @@
   --mint: #8dbfb9;      /* soft accent for charts */
   --ivory: #f6f3ec;     /* page background */
   --sand: #ede8dc;      /* warmer alternate background */
+  --mist: #dfecea;      /* soft teal tint background */
   --muted: #5c6b69;     /* secondary text */
   --line: rgba(18, 43, 42, 0.12);
   --serif: "Fraunces", Georgia, serif;
@@ -93,6 +94,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .band-teal .step { background: rgba(246, 243, 236, 0.06); border-color: rgba(246, 243, 236, 0.18); }
 .band-teal .step p { color: #cfe3e0; }
 .band-sand { background-color: var(--sand); }
+.band-mist { background-color: var(--mist); }
+.arcs.on-light::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900' fill='none'%3E%3Ccircle cx='450' cy='450' r='440' stroke='%230E5E5A' stroke-opacity='.10'/%3E%3Ccircle cx='450' cy='450' r='360' stroke='%230E5E5A' stroke-opacity='.08'/%3E%3Ccircle cx='450' cy='450' r='280' stroke='%23D9A441' stroke-opacity='.35'/%3E%3Ccircle cx='450' cy='450' r='200' stroke='%230E5E5A' stroke-opacity='.06'/%3E%3C/svg%3E") center/contain no-repeat; }
+.band-mist .feature { border-color: rgba(14, 94, 90, 0.10); box-shadow: 0 1px 0 rgba(14, 94, 90, 0.04); }
 .band-ink { background-color: var(--ink); color: var(--ivory); }
 
 /* ---------- Sections ---------- */
