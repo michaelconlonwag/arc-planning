@@ -43,7 +43,7 @@ export default function RetirementPage() {
         </div>
       </section>
 
-      <section className="section band-sand grain svc-section">
+      <section className="section band-teal grain arcs svc-section">
         <div className="wrap">
           <div className="sec-head">
             <div className="eyebrow">How we help</div>

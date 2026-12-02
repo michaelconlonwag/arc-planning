@@ -11,7 +11,7 @@ The owner is not a developer: explain changes in plain language, go step by step
 - Colors: ink #122B2A, teal #0E5E5A (primary), teal hover #0B4B48, gold #D9A441 (accent), mint #8DBFB9, ivory #F6F3EC (background), muted #5C6B69
 - Fonts: Fraunces (headings, serif, weight 400), Inter (body)
 - Logo: teal arc with a gold dot (mint arc on dark backgrounds) + "Arc" in Fraunces. The word "Planning" is not in the logo; the full name "Arc Planning" appears in page titles, copy, and legal text.
-- Backgrounds (keep it tight): ivory (default), white (`.band-white`, crisp alternate; used for How it works), sand (quiet alternate), deep green/ink (`.dark`, a few anchor sections + footer). Never put two same-colored sections next to each other. Brand teal is for accents only: buttons, links, icons, charts, the closing CTA card. Paper grain (`.grain`) and the arc motif (`.arcs`) are the textures.
+- Backgrounds: ivory (default), sand (quiet alternate), brand teal (`.band-teal`), deep green/ink (`.dark`). No plain white sections, and never two beige (ivory/sand) sections back to back; teal and deep green may sit next to each other. Always add texture to colored bands: paper grain (`.grain`) and the arc motif (`.arcs`). White is for cards only.
 - Voice: plain, warm, no jargon. Emphasize a real, dedicated human planner. Don't say "goals-based" to clients.
 
 ## Business rules

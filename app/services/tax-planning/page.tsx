@@ -30,7 +30,7 @@ export default function TaxPlanningPage() {
         </div>
       </section>
 
-      <section className="section band-sand grain svc-section">
+      <section className="section band-teal grain arcs svc-section">
         <div className="wrap">
           <div className="sec-head">
             <div className="eyebrow">Account location</div>
@@ -61,7 +61,7 @@ export default function TaxPlanningPage() {
         </div>
       </section>
 
-      <section className="section band-sand grain svc-section">
+      <section className="section dark grain arcs left svc-section">
         <div className="wrap svc-split">
           <div>
             <div className="eyebrow">Optional add-on</div>

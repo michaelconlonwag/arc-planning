@@ -9,7 +9,7 @@ const QUESTIONS = [
 
 export default function Faq() {
   return (
-    <section id="faq" className="section band-sand grain">
+    <section id="faq" className="section band-teal grain arcs left">
       <div className="wrap">
         <div className="sec-head">
           <div className="eyebrow">FAQ</div>

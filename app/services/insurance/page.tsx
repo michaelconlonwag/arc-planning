@@ -41,7 +41,7 @@ export default function InsurancePage() {
         </div>
       </section>
 
-      <section className="section band-sand grain svc-section">
+      <section className="section band-teal grain arcs svc-section">
         <div className="wrap svc-split reverse">
           <LifeNeedsCard />
           <div>
@@ -76,7 +76,7 @@ export default function InsurancePage() {
         </div>
       </section>
 
-      <section className="section band-sand grain svc-section">
+      <section className="section dark grain arcs left svc-section">
         <div className="wrap">
           <div className="sec-head">
             <div className="eyebrow">What we review</div>

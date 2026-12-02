@@ -6,7 +6,7 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section id="how" className="section band-white">
+    <section id="how" className="section band-teal grain arcs">
       <div className="wrap">
         <div className="sec-head">
           <div className="eyebrow">How it works</div>

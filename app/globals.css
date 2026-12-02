@@ -89,10 +89,20 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 
 .dark .step { background: rgba(246, 243, 236, 0.05); border-color: rgba(246, 243, 236, 0.14); }
 .dark .step p { color: #a9bab8; }
+.band-teal { background-color: var(--teal); color: var(--ivory); }
+.band-teal .eyebrow { color: var(--gold); }
+.band-teal .sec-head p, .band-teal .svc-split p { color: #cfe3e0; }
+.band-teal .step { background: rgba(246, 243, 236, 0.06); border-color: rgba(246, 243, 236, 0.18); transition: transform 0.25s ease, background 0.25s ease; }
+.band-teal .step:hover { transform: translateY(-4px); background: rgba(246, 243, 236, 0.1); }
+.band-teal .step p { color: #cfe3e0; }
+.band-teal .dash { color: var(--ink); }
+.band-teal .svc-tag, .dark .svc-tag { color: #cfe3e0; }
+.band-teal .faq details { border-color: rgba(246, 243, 236, 0.18); }
+.band-teal .faq summary::after { color: var(--gold); }
+.band-teal .faq details p { color: #cfe3e0; }
+.band-teal .svc-card, .dark .svc-card { color: var(--ink); }
+.band-teal .loc { color: var(--ink); }
 .band-sand { background-color: var(--sand); }
-.band-white { background-color: #fff; border-top: 1px solid var(--line); }
-.band-white .step { background: var(--ivory); border-color: transparent; transition: transform 0.25s ease, box-shadow 0.25s ease; }
-.band-white .step:hover { transform: translateY(-4px); box-shadow: 0 20px 36px -24px rgba(18, 43, 42, 0.35); }
 .band-ink { background-color: var(--ink); color: var(--ivory); }
 
 /* ---------- Sections ---------- */
