@@ -251,6 +251,35 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
   .svc-section { padding: 64px 0; }
 }
 
+/* Tax planning visuals */
+.rc-amount { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 18px; }
+.rc-amount b { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1; }
+.rc-amount small { color: var(--muted); font-size: 13px; }
+.rc-bar { display: flex; height: 40px; border-radius: 10px; overflow: hidden; gap: 2px; }
+.rc-bar i { display: flex; align-items: center; padding: 0 10px; font-style: normal; font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; }
+.rc-bar .inc { background: #0e5e5a; color: #fff; }
+.rc-bar .conv { background: var(--gold); color: var(--ink); }
+.rc-bar .next { background: repeating-linear-gradient(135deg, rgba(18,43,42,.06) 0 6px, rgba(18,43,42,.12) 6px 12px); }
+.rc-scale { position: relative; height: 18px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.rc-scale .top { position: absolute; right: 15%; top: 0; color: var(--ink); font-weight: 500; white-space: nowrap; }
+.loc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.loc { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.loc:hover { transform: translateY(-4px); box-shadow: 0 20px 36px -24px rgba(18, 43, 42, 0.35); }
+.loc-n { font-family: var(--serif); color: var(--gold); font-size: 15px; margin-bottom: 18px; }
+.loc h3 { font-size: 21px; margin-bottom: 4px; }
+.loc-why { font-size: 13px; font-weight: 500; color: var(--teal); margin-bottom: 14px; }
+.loc ul { list-style: none; display: grid; gap: 8px; }
+.loc li { font-size: 14.5px; padding: 10px 12px; border-radius: 10px; background: var(--ivory); }
+.feed { list-style: none; display: grid; gap: 4px; }
+.feed li { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: start; padding: 12px; border-radius: 10px; background: var(--ivory); }
+.feed-date { font-size: 12px; font-weight: 600; color: var(--teal); padding-top: 2px; }
+.feed-body b { display: block; font-size: 14.5px; font-weight: 500; }
+.feed-body small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.feed-amt { font-variant-numeric: tabular-nums; font-weight: 500; font-size: 14.5px; }
+.svc-fine { padding: 0 0 10px; }
+.svc-fine p { font-size: 12px; color: var(--muted); max-width: 900px; }
+@media (max-width: 900px) { .loc-grid { grid-template-columns: 1fr; } }
+
 /* ---------- Phones and small screens ---------- */
 @media (max-width: 900px) {
   .hero .wrap { grid-template-columns: 1fr; }
