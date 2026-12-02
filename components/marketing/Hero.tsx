@@ -1,5 +1,5 @@
 import Link from "next/link";
-import CashFlowChart from "./CashFlowChart";
+import RetirementCard from "./RetirementCard";
 
 export default function Hero() {
   return (
@@ -30,28 +30,12 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="dash">
-          <div className="dash-top">
-            <div className="t">Retirement cash flow · Ages 62–90</div>
-            <div className="pill">Spending goal covered</div>
-          </div>
-          <div className="cf-stats">
-            <div><small>Year-one spending</small><b>$100k / yr</b></div>
-            <div><small>Retire at</small><b>62</b></div>
-            <div><small>Shortfall years</small><b>0</b></div>
-          </div>
-          <CashFlowChart />
-          <div className="legend">
-            <span><i style={{ background: "#0E5E5A" }} />Portfolio</span>
-            <span><i style={{ background: "#D9A441" }} />Social Security</span>
-            <span><i style={{ background: "#8DBFB9" }} />Part-time income</span>
-            <span><i className="ln" />Spending goal</span>
-          </div>
+        <RetirementCard>
           <div className="float">
             <b>From your planner</b>
             <span>Claim Social Security at 67 to cut portfolio withdrawals by about $42k a year (today&apos;s dollars).</span>
           </div>
-        </div>
+        </RetirementCard>
       </div>
     </header>
   );
