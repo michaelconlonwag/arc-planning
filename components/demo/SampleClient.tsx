@@ -2,6 +2,7 @@
 import CashFlowChart from "@/components/marketing/CashFlowChart";
 import { TEAM } from "@/lib/team";
 import { usd } from "@/lib/pricing";
+import { PlannerContact, PLANNER_EMAIL } from "@/components/services/PlanVisuals";
 
 const planner = TEAM[0];
 
@@ -46,7 +47,7 @@ const PRI_COLOR: Record<string, string> = { Need: "#0E5E5A", Want: "#D9A441", Wi
 
 const TODO = [
   { t: "Open your joint brokerage at Altruist", note: "Done Oct 2", done: true },
-  { t: "Add a contingent beneficiary to Jane's 403(b)", note: "Five-minute form, link in your messages", done: false },
+  { t: "Add a contingent beneficiary to Jane's 403(b)", note: "Five-minute form, link in your email", done: false },
   { t: "Raise your umbrella policy to $1M", note: "Matches what's exposed to a claim", done: false },
   { t: "Add catch-up contributions to John's 401(k)", note: "Lowers this year's tax bill", done: false },
   { t: "Update your wills (written in 2014)", note: "Through EncorEstate, quoted separately", done: false },
@@ -86,7 +87,7 @@ export default function SampleClient() {
               <div>
                 <small>Your planner</small>
                 <b>{planner.name}</b>
-                <span>Message anytime, or book a video meeting.</span>
+                <span>{PLANNER_EMAIL} · or book a video meeting</span>
               </div>
             </div>
           </Section>
@@ -203,10 +204,8 @@ export default function SampleClient() {
                 </ul>
               </div>
               <div className="am-panel">
-                <div className="am-ph">Messages</div>
-                <div className="msg me"><b>Jane</b>We&apos;re thinking about moving the Italy trip up to spring. Is that okay?</div>
-                <div className="msg them"><b>{planner.name}</b>Yes! I moved it in your plan. You&apos;re still on pace, and it doesn&apos;t touch your retirement.</div>
-                <div className="msg me"><b>John</b>Great news. See you in January.</div>
+                <div className="am-ph">Your planner</div>
+                <PlannerContact />
               </div>
             </div>
           </Section>

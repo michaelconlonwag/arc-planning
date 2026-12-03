@@ -1,5 +1,9 @@
 // Sample screens for the "Your plan, always current" page.
 import CashFlowChart from "@/components/marketing/CashFlowChart";
+import { TEAM } from "@/lib/team";
+
+// Replace with the real address once it's set up.
+export const PLANNER_EMAIL = "michael@arcplanning.co";
 
 const TODO = [
   { t: "Update beneficiaries on your Roth IRA", note: "Done Nov 14", done: true },
@@ -50,10 +54,8 @@ export function DashboardMock() {
             </ul>
           </div>
           <div className="am-panel">
-            <div className="am-ph">Messages</div>
-            <div className="msg them"><b>Your planner</b>Your Roth conversion window opens in January. I&apos;ve added it to your checklist.</div>
-            <div className="msg me"><b>You</b>Perfect, thank you! Anything I need to sign?</div>
-            <div className="msg them"><b>Your planner</b>Nope, I&apos;ll send the steps that week.</div>
+            <div className="am-ph">Your planner</div>
+            <PlannerContact />
           </div>
         </div>
       </div>
@@ -61,17 +63,39 @@ export function DashboardMock() {
   );
 }
 
-export function MessagesCard() {
+// Contact card used inside the app screens: email your planner or book a meeting.
+export function PlannerContact() {
+  const p = TEAM[0];
+  return (
+    <div className="pl-contact">
+      <div className="pl-who">
+        <img src={p.photo} alt="" />
+        <div><b>{p.name}</b><small>{p.title}</small></div>
+      </div>
+      <a className="pl-line">✉ {PLANNER_EMAIL}</a>
+      <a className="pl-line">▣ Book a video meeting</a>
+      <small className="pl-note">Questions anytime by email. Answered with your plan in front of us.</small>
+    </div>
+  );
+}
+
+// A sample email exchange with your planner.
+export function EmailCard() {
   return (
     <div className="dash">
       <div className="dash-top">
-        <div className="t">Messages with your planner</div>
-        <div className="pill">Secure messaging</div>
+        <div className="t">Email with your planner</div>
+        <div className="pill">Sample</div>
       </div>
-      <div className="msg me"><b>You</b>I just got a job offer with a bigger 401(k) match. Should I take the pension buyout from my old job?</div>
-      <div className="msg them"><b>Your planner</b>Congratulations! Let&apos;s look at both. I&apos;ve updated your plan with the new salary and match, and I&apos;ll compare the buyout to the monthly pension.</div>
-      <div className="msg them"><b>Your planner</b>Want to talk it through by video Thursday? Here&apos;s my calendar.</div>
-      <div className="pc-note">Sample</div>
+      <div className="em">
+        <div className="em-h"><b>You</b><span>to {PLANNER_EMAIL}</span></div>
+        <div className="em-s">Job offer and old pension</div>
+        <p>I just got a job offer with a bigger 401(k) match. Should I take the pension buyout from my old job?</p>
+      </div>
+      <div className="em reply">
+        <div className="em-h"><b>{TEAM[0].name}</b><span>Re: Job offer and old pension</span></div>
+        <p>Congratulations! I&apos;ve updated your plan with the new salary and match, and I&apos;ll compare the buyout to the monthly pension. Want to talk it through by video Thursday? Here&apos;s my calendar.</p>
+      </div>
     </div>
   );
 }

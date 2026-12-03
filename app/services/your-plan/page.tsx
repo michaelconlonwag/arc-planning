@@ -1,9 +1,9 @@
 import ServiceShell from "@/components/services/ServiceShell";
-import { DashboardMock, GoalsCard, MessagesCard, LIFE_CHANGES } from "@/components/services/PlanVisuals";
+import { DashboardMock, GoalsCard, EmailCard, LIFE_CHANGES } from "@/components/services/PlanVisuals";
 
 export const metadata = {
   title: "Your plan, always current | Arc Planning",
-  description: "A living financial plan online: your accounts, goals, and a clear checklist of what to do next, with your planner a message away.",
+  description: "A living financial plan online: your accounts, goals, and a clear checklist of what to do next, with your planner an email away.",
 };
 
 export default function YourPlanPage() {
@@ -11,7 +11,7 @@ export default function YourPlanPage() {
     <ServiceShell
       eyebrow="Your plan, always current"
       title={<>A living plan, not a binder on a <em>shelf</em>.</>}
-      lead="Your plan lives online. It updates as your accounts and life change, shows exactly what to do next, and keeps your planner a message away."
+      lead="Your plan lives online. It updates as your accounts and life change, shows exactly what to do next, and keeps your planner an email away."
     >
       <section className="section svc-section" style={{ paddingTop: 30 }}>
         <div className="wrap">
@@ -40,14 +40,14 @@ export default function YourPlanPage() {
         <div className="wrap svc-split">
           <div>
             <div className="eyebrow">Your planner</div>
-            <h2>A real person, a message away.</h2>
+            <h2>A real person, an email away.</h2>
             <p>
-              Have a question about a job offer, a big purchase, or something you read? Send a secure message
-              anytime. Your planner knows your plan and can answer with your numbers in front of them.
+              Have a question about a job offer, a big purchase, or something you read? Email your planner
+              directly, anytime. They know your plan and answer with your numbers in front of them.
             </p>
-            <p>When a conversation is easier face to face, book a video meeting right from the message.</p>
+            <p>When a conversation is easier face to face, book a video meeting on their calendar.</p>
           </div>
-          <MessagesCard />
+          <EmailCard />
         </div>
       </section>
 

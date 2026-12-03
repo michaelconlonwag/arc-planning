@@ -5,7 +5,7 @@ const PLANNING = [
   "Your own dedicated planner",
   "A complete plan: retirement, taxes, insurance, and estate",
   "Specific recommendations for every account",
-  "Unlimited secure messaging and video meetings",
+  "Email your planner anytime, plus unlimited video meetings",
   "Your plan online, always current",
 ];
 const INVESTING = [

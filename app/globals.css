@@ -519,3 +519,19 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .band-teal .app-mock .sp-nw b, .band-teal .app-mock .msg.me, .band-teal .app-mock .msg.me b { color: var(--ivory); }
 .band-teal .app-mock .msg.me b { color: #cfe3e0; }
 .band-teal .app-mock .msg.them b { color: var(--teal); }
+
+/* Planner contact (email) and sample email card */
+.pl-contact { display: grid; gap: 8px; }
+.pl-who { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.pl-who img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+.pl-who b { display: block; font-family: var(--serif); font-weight: 400; font-size: 18px; }
+.pl-who small { font-size: 12px; color: var(--muted); }
+.pl-line { display: block; background: var(--ivory); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--teal); font-weight: 500; text-decoration: none; }
+.pl-note { font-size: 12px; color: var(--muted); }
+.em { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.em.reply { background: var(--ivory); border-color: transparent; }
+.em-h { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; }
+.em-h b { color: var(--teal); }
+.em-h span { color: var(--muted); }
+.em-s { font-size: 14px; font-weight: 600; margin: 4px 0 2px; }
+.em p { font-size: 13.5px; line-height: 1.5; margin-top: 4px; }
