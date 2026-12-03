@@ -8,8 +8,8 @@ const planner = TEAM[0];
 
 const NAV = [
   { id: "overview", label: "Overview" },
-  { id: "retirement", label: "Retirement" },
   { id: "goals", label: "Goals" },
+  { id: "retirement", label: "Retirement" },
   { id: "accounts", label: "Accounts" },
   { id: "investments", label: "Investments" },
   { id: "taxes", label: "Taxes" },
@@ -92,6 +92,22 @@ export default function SampleClient() {
             </div>
           </Section>
 
+          <Section id="goals" title="Goals" sub="Everything you're planning for, and whether you're on pace.">
+            <ul className="goal-list sp-goals">
+              {GOALS.map((g) => (
+                <li key={g.name}>
+                  <div className="gl-top">
+                    <span className="gl-name"><i style={{ background: PRI_COLOR[g.pri] }} />{g.name}<em>{g.pri}</em></span>
+                    <span className={"acct-tag" + (g.ok ? " on" : "")}>{g.ok ? "On pace" : g.note}</span>
+                  </div>
+                  <div className="gl-meta">{g.meta}</div>
+                  <div className="gl-bar"><i style={{ width: `${g.pct}%`, background: g.ok ? "#0E5E5A" : "#D9A441" }} /></div>
+                  <div className="gl-saved">{g.saved}</div>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
           <Section id="retirement" title="Retirement" sub="Monthly spending in today's dollars, planned through age 90 for both of you.">
             <div className="am-panel">
               <div className="am-ph-row">
@@ -112,22 +128,6 @@ export default function SampleClient() {
               <div><small>Social Security</small><b>Both at 67</b><span>$3,500 a month combined</span></div>
               <div><small>Part-time work</small><b>Through 64</b><span>John, about $1,700 a month</span></div>
             </div>
-          </Section>
-
-          <Section id="goals" title="Goals" sub="Everything you're planning for, and whether you're on pace.">
-            <ul className="goal-list sp-goals">
-              {GOALS.map((g) => (
-                <li key={g.name}>
-                  <div className="gl-top">
-                    <span className="gl-name"><i style={{ background: PRI_COLOR[g.pri] }} />{g.name}<em>{g.pri}</em></span>
-                    <span className={"acct-tag" + (g.ok ? " on" : "")}>{g.ok ? "On pace" : g.note}</span>
-                  </div>
-                  <div className="gl-meta">{g.meta}</div>
-                  <div className="gl-bar"><i style={{ width: `${g.pct}%`, background: g.ok ? "#0E5E5A" : "#D9A441" }} /></div>
-                  <div className="gl-saved">{g.saved}</div>
-                </li>
-              ))}
-            </ul>
           </Section>
 
           <Section id="accounts" title="Accounts" sub="Your balance sheet, kept up to date.">
