@@ -20,6 +20,7 @@ The owner is not a developer: explain changes in plain language, go step by step
 - Pricing in `lib/pricing.ts`: one price, $400/mo, planning plus investment management included (flat, never % of assets). Add-ons quoted separately: tax filing (Taxfyle), wills and trusts (EncorEstate). Month-to-month, cancel anytime.
 - First month charged at signup; first-meeting guarantee refunds it.
 - Fees deducted only from Altruist taxable accounts, never IRAs; otherwise card/ACH.
+- Investment allocation is always a multiple of 10%, from 50% stocks / 50% bonds up to 100% stocks / 0% bonds (on the site, the demo, and in the app).
 - Plan horizon: age 90 for both spouses. Retirement spending is monthly, today's dollars.
 - Social Security included by default for each spouse; client can opt out.
 - Compliance placeholders are marked "[Placeholder: ...]". Don't remove them without the owner's say.

@@ -2,18 +2,19 @@
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
 const YEARS = [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034];
-const WITHDRAWAL = 47500;
+const WITHDRAWAL = 40000; // 8 years x $40k = $320k = 20% of $1.6M
 const TOTAL = 1_600_000;
 
 export function ReserveCard() {
   const reserve = WITHDRAWAL * YEARS.length;
   const growth = TOTAL - reserve;
-  const reservePct = Math.round((reserve / TOTAL) * 100);
+  // Allocations are always a multiple of 10%, from 50/50 to 100% stocks.
+  const reservePct = Math.min(50, Math.round((reserve / TOTAL) * 10) * 10);
   return (
     <div className="dash">
       <div className="dash-top">
         <div className="t">Your allocation · Built from your withdrawals</div>
-        <div className="pill">{reservePct}% bonds · {100 - reservePct}% stocks</div>
+        <div className="pill">{100 - reservePct}% stocks · {reservePct}% bonds</div>
       </div>
       <div className="rs-years">
         {YEARS.map((y) => (
@@ -35,10 +36,9 @@ export function ReserveCard() {
 }
 
 const FUNDS = [
-  { name: "U.S. stock index fund", pct: 45, color: "#0E5E5A" },
-  { name: "International stock index fund", pct: 31, color: "#3E8A84" },
-  { name: "U.S. bond index fund", pct: 19, color: "#8DBFB9" },
-  { name: "Short-term Treasury fund", pct: 5, color: "#D9A441" },
+  { name: "U.S. stock index fund", pct: 50, color: "#0E5E5A" },
+  { name: "International stock index fund", pct: 30, color: "#3E8A84" },
+  { name: "U.S. bond index fund", pct: 20, color: "#8DBFB9" },
 ];
 
 export function PortfolioCard() {
@@ -46,7 +46,7 @@ export function PortfolioCard() {
     <div className="dash">
       <div className="dash-top">
         <div className="t">Your portfolio</div>
-        <div className="pill">4 funds</div>
+        <div className="pill">80% stocks · 20% bonds</div>
       </div>
       <div className="pc-bar" aria-hidden="true">
         {FUNDS.map((f) => <i key={f.name} style={{ width: `${f.pct}%`, background: f.color }} />)}
@@ -57,7 +57,7 @@ export function PortfolioCard() {
         ))}
       </ul>
       <div className="pf-stats">
-        <div><small>Stocks outside the U.S.</small><b>41% of stocks</b></div>
+        <div><small>Stocks outside the U.S.</small><b>38% of stocks</b></div>
         <div><small>Average fund cost</small><b>0.05% a year</b></div>
       </div>
       <div className="pc-note">Sample</div>

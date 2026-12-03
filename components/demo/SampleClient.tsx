@@ -33,9 +33,10 @@ const netWorth = totalAssets - totalDebts;
 
 // Investments: the next several years of withdrawals in bonds, the rest in stocks
 const PORTFOLIO = 845_000 + 312_000 + 96_000 + 74_000 + 410_000;
-const BONDS = 560_000;
+const BOND_PCT = 30; // always a multiple of 10, between 0% and 50%
+const BONDS = Math.round((PORTFOLIO * BOND_PCT) / 100);
 const STOCKS = PORTFOLIO - BONDS;
-const pct = (n: number) => Math.round((n / PORTFOLIO) * 100) + "%";
+const pct = (n: number) => (n === BONDS ? BOND_PCT : 100 - BOND_PCT) + "%";
 
 const GOALS = [
   { name: "Retire in 2030", meta: "John at 62, Jane at 60 · $8,300 a month through age 90", pct: 100, saved: "Spending fully covered", ok: true },
@@ -166,7 +167,7 @@ export default function SampleClient() {
                 <i style={{ width: pct(STOCKS), background: "#0E5E5A" }} />
               </div>
               <div className="sp-alloc-legend">
-                <div><i style={{ background: "#8DBFB9" }} /><span><b>Bonds · {usd(BONDS)} ({pct(BONDS)})</b><small>Covers your withdrawals from 62 through 68, so a market drop never forces you to sell stocks.</small></span></div>
+                <div><i style={{ background: "#8DBFB9" }} /><span><b>Bonds · {usd(BONDS)} ({pct(BONDS)})</b><small>Covers your withdrawals from 62 through 67, so a market drop never forces you to sell stocks.</small></span></div>
                 <div><i style={{ background: "#0E5E5A" }} /><span><b>Stocks · {usd(STOCKS)} ({pct(STOCKS)})</b><small>U.S. and international, for the years further out.</small></span></div>
               </div>
             </div>
