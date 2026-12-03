@@ -85,8 +85,8 @@ export default function InvestmentsPage() {
             <div className="eyebrow">Every account</div>
             <h2>One strategy across all your accounts.</h2>
             <p>
-              With Arc Plan + Managed, we manage your eligible accounts at Altruist, an independent custodian, for a
-              flat monthly fee. Your money stays in your name.
+              We manage your eligible accounts at Altruist, an independent custodian, as part of your flat monthly
+              fee. Your money stays in your name.
             </p>
             <p>
               For accounts we can&apos;t manage directly, like your workplace 401(k), we tell you exactly which funds to

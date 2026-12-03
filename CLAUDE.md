@@ -15,9 +15,9 @@ The owner is not a developer: explain changes in plain language, go step by step
 - Voice: plain, warm, no jargon. Emphasize a real, dedicated human planner. Don't say "goals-based" to clients.
 
 ## Business rules
-- Pricing in `lib/pricing.ts`: Arc Plan $300/mo; management +$200/mo (flat, never % of assets). Month-to-month, cancel anytime.
+- Pricing in `lib/pricing.ts`: one price, $400/mo, planning plus investment management included (flat, never % of assets). Business owners/complex situations $600/mo, decided in the intro call. Add-ons quoted separately: tax filing (Taxfyle), wills and trusts (EncorEstate). Month-to-month, cancel anytime.
 - First month charged at signup; first-meeting guarantee refunds it.
-- Managed fees deducted only from Altruist taxable accounts, never IRAs; otherwise card/ACH.
+- Fees deducted only from Altruist taxable accounts, never IRAs; otherwise card/ACH.
 - Plan horizon: age 90 for both spouses. Retirement spending is monthly, today's dollars.
 - Social Security included by default for each spouse; client can opt out.
 - Compliance placeholders are marked "[Placeholder: ...]". Don't remove them without the owner's say.

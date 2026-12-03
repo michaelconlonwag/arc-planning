@@ -1,12 +1,12 @@
 import { ArcMark } from "@/components/Logo";
-import { PRICING, planPlusManagedMonthly, usd } from "@/lib/pricing";
+import { PRICING, usd } from "@/lib/pricing";
 
 // Arc vs. typical traditional wealth management.
 // Keep claims general and fair (SEC Marketing Rule): describe what's typical, not every firm.
 const ROWS = [
   {
     label: "How you pay",
-    arc: `A flat monthly fee: ${usd(PRICING.planMonthly)} for planning, ${usd(planPlusManagedMonthly)} with investment management`,
+    arc: `One flat monthly fee, ${usd(PRICING.monthly)}, with investment management included`,
     them: "A percentage of your investments, often around 1% a year",
   },
   {
