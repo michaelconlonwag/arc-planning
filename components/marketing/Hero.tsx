@@ -20,7 +20,7 @@ export default function Hero() {
           </p>
           <div className="ctas">
             <Link href="/get-started" className="btn btn-primary">Start your plan →</Link>
-            <a href="#how" className="btn btn-ghost">See how it works</a>
+            <Link href="/sample-plan" className="btn btn-ghost">See a sample plan</Link>
           </div>
           <div className="trust">
             <div><i />Dedicated planner</div>
