@@ -36,14 +36,13 @@ const STOCKS = PORTFOLIO - BONDS;
 const pct = (n: number) => Math.round((n / PORTFOLIO) * 100) + "%";
 
 const GOALS = [
-  { name: "Retire in 2030", meta: "John at 62, Jane at 60 · $8,300 a month through age 90", pri: "Need", pct: 100, saved: "Spending fully covered", ok: true },
-  { name: "Pay off the mortgage", meta: "By 2030 · $168,000 left", pri: "Want", pct: 72, saved: "On schedule with $600 extra a month", ok: true },
-  { name: "Big trip · Italy", meta: "Fall 2027 · $15,000", pri: "Want", pct: 60, saved: "$9,000 of $15,000", ok: true },
-  { name: "New car", meta: "2028 · $45,000", pri: "Want", pct: 40, saved: "$18,000 of $45,000", ok: true },
-  { name: "Help Emma buy a home", meta: "2029 · $50,000 gift", pri: "Wish", pct: 24, saved: "$12,000 of $50,000", ok: false, note: "Add $400 a month" },
-  { name: "Charitable giving", meta: "$5,000 a year", pri: "Want", pct: 100, saved: "Funded through a donor-advised fund", ok: true },
+  { name: "Retire in 2030", meta: "John at 62, Jane at 60 · $8,300 a month through age 90", pct: 100, saved: "Spending fully covered", ok: true },
+  { name: "Pay off the mortgage", meta: "By 2030 · $168,000 left", pct: 72, saved: "On schedule with $600 extra a month", ok: true },
+  { name: "Big trip · Italy", meta: "Fall 2027 · $15,000", pct: 60, saved: "$9,000 of $15,000", ok: true },
+  { name: "New car", meta: "2028 · $45,000", pct: 40, saved: "$18,000 of $45,000", ok: true },
+  { name: "Help Emma buy a home", meta: "2029 · $50,000 gift", pct: 24, saved: "$12,000 of $50,000", ok: false, note: "Add $400 a month" },
+  { name: "Charitable giving", meta: "$5,000 a year", pct: 100, saved: "Funded through a donor-advised fund", ok: true },
 ];
-const PRI_COLOR: Record<string, string> = { Need: "#0E5E5A", Want: "#D9A441", Wish: "#8DBFB9" };
 
 const TODO = [
   { t: "Open your joint brokerage at Altruist", note: "Done Oct 2", done: true },
@@ -97,7 +96,7 @@ export default function SampleClient() {
               {GOALS.map((g) => (
                 <li key={g.name}>
                   <div className="gl-top">
-                    <span className="gl-name"><i style={{ background: PRI_COLOR[g.pri] }} />{g.name}<em>{g.pri}</em></span>
+                    <span className="gl-name">{g.name}</span>
                     <span className={"acct-tag" + (g.ok ? " on" : "")}>{g.ok ? "On pace" : g.note}</span>
                   </div>
                   <div className="gl-meta">{g.meta}</div>
