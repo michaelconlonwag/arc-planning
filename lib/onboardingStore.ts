@@ -4,6 +4,7 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { emptyOnboarding, type Onboarding } from "@/lib/onboarding";
+import type { Account } from "@/lib/accounts";
 
 export type Sb = SupabaseClient;
 
@@ -52,4 +53,19 @@ export function friendlyAuthError(e: unknown): string {
   if (/rate limit|too many/i.test(msg)) return "Too many tries. Please wait a few minutes and try again.";
   if (/password/i.test(msg)) return msg;
   return "Something went wrong. Please try again.";
+}
+
+// ---- Accounts (balance sheet) ----
+export async function loadAccounts(sb: Sb): Promise<Account[]> {
+  const { data, error } = await sb.from("accounts").select("id, section, type, details").order("created_at");
+  if (error) throw error;
+  return (data ?? []).map((r) => ({ id: r.id, section: r.section, type: r.type, d: r.details ?? {} }));
+}
+export async function saveAccount(sb: Sb, a: Account) {
+  const { error } = await sb.from("accounts").upsert({ id: a.id, section: a.section, type: a.type, details: a.d, updated_at: new Date().toISOString() });
+  if (error) throw error;
+}
+export async function deleteAccount(sb: Sb, id: string) {
+  const { error } = await sb.from("accounts").delete().eq("id", id);
+  if (error) throw error;
 }

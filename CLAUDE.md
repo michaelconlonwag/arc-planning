@@ -36,6 +36,7 @@ The owner is not a developer: explain changes in plain language, go step by step
 - Steps: 1 Create account, 2 About you (household), 3 Work and income, 4 Documents (Form CRS, ADV 2A/2B, privacy notice acknowledged with timestamp and version; e-sign client agreement; e-delivery consent), 5 Pay first month (Stripe), 6 Financial picture, 7 Book first meeting.
 - Saving: `onboarding` table (one row per client, JSON answers, never the password) and append-only `consent_log` (document opened, e-delivery consent, acknowledgment, signature). Setup SQL in `supabase/schema.sql` (run in Supabase SQL Editor). Row-level security: clients see only their own rows. Falls back to practice mode (no saving) if Supabase can't be reached.
 - Email confirmation is OFF in Supabase for now (owner's choice). Before launch: branded email templates (confirm, password reset, spouse invite) sent through custom SMTP from Google Workspace, then turn confirmation back on. The flow already handles both.
+- Step 6 part 1 (built): accounts entered section by section (fields in `lib/accounts.ts`, from the approved prototype), then balance sheet confirm. Saved in the `accounts` table (one row per account). Plaid: "Connect automatically (coming soon)" placeholder on banking, retirement, investment, and debt sections. Goals and retirement income are next, built only from the owner's direction.
 - Never collect or store SSNs. Altruist collects them in its own account-opening flow.
 - Net worth and investable assets come from the financial picture, never asked directly.
 

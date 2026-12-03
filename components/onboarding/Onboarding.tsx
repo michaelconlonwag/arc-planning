@@ -9,10 +9,12 @@ import {
   STEPS, STATES, MARITAL, FILING, EMPLOYMENT, HEARD, type Onboarding, type Person, type Errors,
   emptyOnboarding, emptyPerson, checkStep, formatMoney, formatPhone, formatDate, digits, isEmail,
 } from "@/lib/onboarding";
-import { getClient, isOffline, loadMine, saveMine, logEvent, friendlyAuthError } from "@/lib/onboardingStore";
+import { getClient, isOffline, loadMine, saveMine, logEvent, friendlyAuthError, loadAccounts, saveAccount, deleteAccount } from "@/lib/onboardingStore";
+import type { Account } from "@/lib/accounts";
+import AccountsStep from "./AccountsStep";
 import { DocsStep, PayStep } from "./Steps45";
 
-const BUILT = 5; // steps 1–5 are built; 6–7 come next
+const BUILT = 6; // steps 1–6 (accounts part) are built; goals, retirement, and step 7 come next
 type Mode = "checking" | "live" | "practice";
 
 export default function OnboardingFlow() {
@@ -28,6 +30,7 @@ export default function OnboardingFlow() {
   const [loginView, setLoginView] = useState(false);
   const [login, setLogin] = useState({ email: "", password: "" });
   const [checkEmail, setCheckEmail] = useState("");
+  const [accounts, setAccounts] = useState<Account[]>([]);
   const started = useRef(false);
 
   // On load: if they're already signed in (or just clicked their confirmation link), pick up where they left off.
@@ -50,6 +53,7 @@ export default function OnboardingFlow() {
     setUser(u);
     const saved = sb ? await loadMine(sb, u).catch(() => null) : null;
     if (saved) { setO(saved.o); setStep(Math.min(saved.step, BUILT)); }
+    if (sb) setAccounts(await loadAccounts(sb).catch(() => []));
     else {
       const m = u.user_metadata ?? {};
       setO((prev) => ({ ...prev, you: { ...prev.you, email: u.email ?? prev.you.email, firstName: m.first_name ?? prev.you.firstName, lastName: m.last_name ?? prev.you.lastName } }));
@@ -80,6 +84,15 @@ export default function OnboardingFlow() {
   };
   const log = (event: string, extra?: Parameters<typeof logEvent>[2]) => {
     if (sb && user && mode !== "practice") logEvent(sb, event, extra).catch(() => setSaveNote("Couldn't save just now."));
+  };
+
+  const putAccount = (a: Account) => {
+    setAccounts((list) => (list.some((x) => x.id === a.id) ? list.map((x) => (x.id === a.id ? a : x)) : [...list, a]));
+    if (sb && user && mode !== "practice") saveAccount(sb, a).then(() => setSaveNote("Saved")).catch(() => setSaveNote("Couldn't save just now."));
+  };
+  const dropAccount = (id: string) => {
+    setAccounts((list) => list.filter((x) => x.id !== id));
+    if (sb && user && mode !== "practice") deleteAccount(sb, id).catch(() => setSaveNote("Couldn't save just now."));
   };
 
   const go = (n: number) => { setStep(n); setErrors({}); window.scrollTo({ top: 0, behavior: "smooth" }); };
@@ -140,7 +153,7 @@ export default function OnboardingFlow() {
 
   async function signOut() {
     if (sb) await sb.auth.signOut().catch(() => {});
-    setUser(null); setO(emptyOnboarding()); setStep(0); setSaveNote(""); setLogin({ email: "", password: "" });
+    setUser(null); setO(emptyOnboarding()); setAccounts([]); setStep(0); setSaveNote(""); setLogin({ email: "", password: "" });
   }
 
   const err = (k: string) => errors[k];
@@ -320,6 +333,11 @@ export default function OnboardingFlow() {
           </section>
         )}
 
+        {!checkEmail && mode !== "checking" && step === 5 && (
+          <AccountsStep o={o} accounts={accounts} onSave={putAccount} onDelete={dropAccount}
+            onBack={() => go(4)} onDone={async () => { await save(o, 6); go(6); }} />
+        )}
+
         {!checkEmail && mode !== "checking" && step >= BUILT && (
           <section>
             <div className="eyebrow">Nice work, {o.you.firstName || "there"}</div>
@@ -349,7 +367,7 @@ const NEXT_NOTES = [
   "Jobs, income, and tax filing status",
   "Review Form CRS, Form ADV, and our privacy notice, then e-sign your client agreement",
   "Pay your first month. Refunded if your first meeting isn't a fit.",
-  "Your accounts, goals, and retirement, in under an hour",
+  "Your accounts and balance sheet. Goals and retirement come next.",
   "Book your first video meeting",
 ];
 

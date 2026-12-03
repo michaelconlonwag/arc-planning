@@ -37,3 +37,18 @@ drop policy if exists "add own consent log"  on public.consent_log;
 create policy "read own consent log" on public.consent_log for select to authenticated using (auth.uid() = user_id);
 create policy "add own consent log"  on public.consent_log for insert to authenticated with check (auth.uid() = user_id);
 grant select, insert on public.consent_log to authenticated;
+
+-- 3) Accounts (the balance sheet): one row per account. Clients manage their own; the planner view comes later.
+create table if not exists public.accounts (
+  id         uuid primary key default gen_random_uuid(),
+  user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  section    text not null,     -- bank, ret, inv, ann, life, re, debt
+  type       text not null,
+  details    jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.accounts enable row level security;
+drop policy if exists "manage own accounts" on public.accounts;
+create policy "manage own accounts" on public.accounts for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+grant select, insert, update, delete on public.accounts to authenticated;

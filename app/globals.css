@@ -661,3 +661,29 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
 .ob-saved { font-weight: 400; }
 .btn:disabled { opacity: 0.6; cursor: wait; }
 @media (max-width: 600px) { .ob-head-r { flex-direction: column; align-items: flex-end; gap: 6px; } }
+
+/* Step 6: accounts */
+.bs-eq .bs-nw b { color: var(--ivory); }
+.ac-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.ac-tab { flex: none; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 7px 13px; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.ac-tab.on { border-color: var(--teal); color: var(--teal); font-weight: 500; box-shadow: inset 0 0 0 1px var(--teal); }
+.ac-tab em { font-style: normal; font-size: 11px; background: var(--teal); color: #fff; border-radius: 99px; padding: 0 6px; }
+.ac-plaid { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border: 1px dashed var(--line); border-radius: 12px; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+.ac-plaid button { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 6px 12px; font: inherit; font-size: 12.5px; color: var(--muted); cursor: not-allowed; }
+.ac-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 8px; }
+.ac-item > div { flex: 1; min-width: 0; }
+.ac-item b { display: block; font-weight: 500; }
+.ac-item small { display: block; font-size: 12.5px; color: var(--muted); }
+.ac-amt { font-family: var(--serif); font-size: 18px; white-space: nowrap; }
+.ac-link { border: none; background: none; font: inherit; font-size: 13.5px; font-weight: 500; color: var(--teal); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ac-link.danger { color: #B3412E; }
+.ac-add { width: 100%; padding: 14px; }
+.ac-form { border-color: var(--teal); }
+.ac-form-btns { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 16px; }
+.ac-form-btns > span { display: flex; gap: 14px; align-items: center; }
+.ob-money.pct input { padding-left: 14px; padding-right: 30px; }
+.ob-money.pct i { left: auto; right: 14px; }
+.bs-edit { display: block; width: 100%; border: none; border-top: 1px solid var(--line); background: none; padding: 9px 14px; text-align: left; font: inherit; font-size: 13px; color: var(--teal); font-weight: 500; cursor: pointer; }
+.bs-edit:hover { background: var(--ivory); }
+.ob .bs-eq > div:not(.bs-nw), .ob .bs-grp { background: #fff; }
+.ob .bs-eq > div:not(.bs-nw) { border: 1px solid var(--line); }
