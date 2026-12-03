@@ -5,7 +5,8 @@ The owner is not a developer: explain changes in plain language, go step by step
 
 ## Stack
 - Next.js (App Router, TypeScript), plain CSS in `app/globals.css` (no Tailwind)
-- Planned: Supabase (auth, Postgres, storage), Vercel hosting, e-signature
+- Supabase (auth, Postgres, storage): project "arc-planning" (East US, Ohio). Keys live in `.env.local` (not committed) and in Vercel env vars; see `.env.example`. Helpers in `lib/supabase/`. Never use the secret/service_role key in browser code.
+- Planned: Vercel hosting, e-signature
 - Billing: Stripe Billing, pay-as-you-go plan (0.7% of billing volume, plus Stripe's card/ACH processing fees), monthly subscription
 - Email, calendar, and video: Google Workspace. Clients email their planner directly; video meetings are booked through the planner's Google Calendar booking link (Google Meet)
 
