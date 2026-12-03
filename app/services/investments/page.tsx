@@ -8,6 +8,12 @@ export const metadata = {
 
 const ICON = { width: 26, height: 26, fill: "none", stroke: "#0E5E5A", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
+const PROVIDERS = [
+  { name: "Vanguard", brand: "Vanguard ETFs", note: "Pioneered low-cost index investing for everyday investors." },
+  { name: "BlackRock", brand: "iShares ETFs", note: "The world's largest asset manager, with a deep lineup of core index funds." },
+  { name: "State Street", brand: "SPDR ETFs", note: "Launched the first U.S. ETF and still runs some of the most traded funds." },
+];
+
 const PRINCIPLES = [
   { title: "Simple first", body: "A small number of broad funds instead of dozens of products. Easy to understand, easy to keep on track.",
     icon: <svg {...ICON}><circle cx="13" cy="13" r="9" /><path d="M9 13h8" /></svg> },
@@ -76,6 +82,32 @@ export default function InvestmentsPage() {
             <p>Each fund holds thousands of companies or bonds, so you&apos;re broadly diversified at a fraction of the cost of actively managed funds.</p>
             <div className="svc-tag">What you&apos;ll see in your plan</div>
           </div>
+        </div>
+      </section>
+
+      <section className="section band-teal grain arcs left svc-section">
+        <div className="wrap">
+          <div className="sec-head">
+            <div className="eyebrow">Who we invest with</div>
+            <h2>The largest, lowest-cost fund providers.</h2>
+            <p>
+              Our portfolios are built with ETFs from the three largest ETF providers in the U.S., which together
+              manage most of the money invested in ETFs. Their size lets them offer some of the lowest fees in the
+              industry, so more of your return stays with you.
+            </p>
+          </div>
+          <div className="prov-grid">
+            {PROVIDERS.map((p) => (
+              <div className="prov" key={p.name}>
+                <div className="prov-name">{p.name}</div>
+                <div className="prov-brand">{p.brand}</div>
+                <p>{p.note}</p>
+              </div>
+            ))}
+          </div>
+          <p className="prov-foot">
+            Arc Planning is independent and is not affiliated with, or compensated by, Vanguard, BlackRock, or State Street.
+          </p>
         </div>
       </section>
 
