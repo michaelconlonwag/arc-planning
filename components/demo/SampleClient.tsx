@@ -90,7 +90,7 @@ export default function SampleClient() {
               <div>
                 <small>Your planner</small>
                 <b>{planner.name}</b>
-                <span>{PLANNER_EMAIL} · or book a video meeting</span>
+                <span className="sp-links"><a className="pl-email" role="link" tabIndex={0}>{PLANNER_EMAIL}</a><a className="pl-email" role="link" tabIndex={0}>Book a video meeting ↗</a></span>
               </div>
             </div>
           </Section>
