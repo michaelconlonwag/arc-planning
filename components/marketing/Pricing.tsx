@@ -39,9 +39,6 @@ export default function Pricing() {
             <div className="term">Month-to-month · Cancel anytime</div>
             <p className="op-sub">That&apos;s {usd(arcYearly)} a year, no matter how much you have invested.</p>
             <Link href="/get-started" className="btn btn-primary btn-block">Start your plan →</Link>
-            <div className="op-note">
-              <b>Business owners and complex situations:</b> {usd(PRICING.complexMonthly)} / month. We&apos;ll let you know in your intro call.
-            </div>
           </div>
           <div className="op-right">
             <div>

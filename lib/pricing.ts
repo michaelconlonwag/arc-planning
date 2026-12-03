@@ -2,7 +2,6 @@
 
 export const PRICING = {
   monthly: 400,          // One price: planning plus investment management
-  complexMonthly: 600,   // Business owners and complex situations (decided in the intro call)
   // Fee comparison on the homepage
   compare: {
     householdAssets: 2_000_000,
