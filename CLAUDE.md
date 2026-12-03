@@ -31,6 +31,11 @@ The owner is not a developer: explain changes in plain language, go step by step
 - No in-app secure messaging: clients use email. No Need/Want/Wish goal priorities.
 - Once the real app exists, the website demo should become the real app logged into a John & Jane Sample test account.
 
+## Onboarding (Get started, `/get-started`)
+- Steps: 1 Create account, 2 About you (household), 3 Work and income, 4 Documents (Form CRS, ADV 2A/2B, privacy notice acknowledged with timestamp and version; e-sign client agreement; e-delivery consent), 5 Pay first month (Stripe), 6 Financial picture, 7 Book first meeting.
+- Never collect or store SSNs. Altruist collects them in its own account-opening flow.
+- Net worth and investable assets come from the financial picture, never asked directly.
+
 ## Data and security
 - Client financial data is sensitive (SEC Regulation S-P). Use test data only until the owner confirms a security review.
 - Never commit secrets. Use environment variables; `.env*` is gitignored.
