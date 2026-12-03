@@ -561,3 +561,5 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02e
   .bs-row > span:last-child { grid-area: v; align-self: center; }
   .bs-row > em:nth-of-type(1):not(:empty)::after { content: " ·"; }
 }
+
+.nav-ctas { display: flex; gap: 8px; align-items: center; }

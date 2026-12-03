@@ -14,7 +14,10 @@ export default function SiteNav() {
           <a href="/#pricing">Pricing</a>
           <a href="/#faq">FAQ</a>
         </div>
-        <Link href="/get-started" className="btn btn-primary btn-sm">Get started</Link>
+        <div className="nav-ctas">
+          <Link href="/sample-plan" className="btn btn-ghost btn-sm">Demo</Link>
+          <Link href="/get-started" className="btn btn-primary btn-sm">Get started</Link>
+        </div>
       </div>
     </nav>
   );
