@@ -8,6 +8,7 @@ import { DISCLOSURES, AGREEMENT_VERSION, agreementText, type ClientDoc } from "@
 import { PRICING, usd } from "@/lib/pricing";
 
 type Props = { o: Onboarding; set: (p: Partial<Onboarding>) => void; err: (k: string) => string | undefined };
+type Log = (event: string, extra?: { doc_id?: string; doc_version?: string; detail?: Record<string, unknown> }) => void;
 
 export const stamp = (iso: string) =>
   new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
@@ -15,7 +16,7 @@ const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
 
 /* ---------------- Step 4 ---------------- */
 
-export function DocsStep({ o, set, err }: Props) {
+export function DocsStep({ o, set, err, log = () => {} }: Props & { log?: Log }) {
   const [open, setOpen] = useState<ClientDoc | null>(null);
   const [typed, setTyped] = useState(o.signatureName);
   const [signErr, setSignErr] = useState("");
@@ -35,20 +36,24 @@ export function DocsStep({ o, set, err }: Props) {
 
   const openDoc = (d: ClientDoc) => {
     setOpen(d);
-    if (!o.viewed[d.id]) set({ viewed: { ...o.viewed, [d.id]: new Date().toISOString() } });
+    if (!o.viewed[d.id]) {
+      set({ viewed: { ...o.viewed, [d.id]: new Date().toISOString() } });
+      log("document_opened", { doc_id: d.id, doc_version: d.version });
+    }
   };
   const sign = () => {
     if (!typed.trim()) return setSignErr("Type your full name to sign");
     if (!sameName(typed, you)) return setSignErr(`Type your name exactly as entered: ${you}`);
     setSignErr("");
     set({ signatureName: you, signedAt: new Date().toISOString() });
+    log("agreement_signed", { doc_id: "client_agreement", doc_version: AGREEMENT_VERSION, detail: { typed_name: typed.trim(), clients } });
   };
 
   return (
     <>
       <div className={"ob-card" + (err("eDelivery") ? " ob-bad" : "")}>
         <div className="ob-label">Getting your documents</div>
-        <Check on={o.eDelivery} set={(v) => set({ eDelivery: v })}>
+        <Check on={o.eDelivery} set={(v) => { set({ eDelivery: v }); log(v ? "e_delivery_consent" : "e_delivery_withdrawn"); }}>
           I agree to receive my agreement, disclosures, and other account documents electronically, by email and in my
           Arc account. I can ask for paper copies anytime, free.
         </Check>
@@ -66,7 +71,7 @@ export function DocsStep({ o, set, err }: Props) {
             </div>
           ))}
         </div>
-        <Check on={o.acknowledged} set={(v) => set({ acknowledged: v })}>
+        <Check on={o.acknowledged} set={(v) => { set({ acknowledged: v }); log(v ? "disclosures_acknowledged" : "acknowledgment_withdrawn", { detail: { versions: Object.fromEntries(DISCLOSURES.map((d) => [d.id, d.version])) } }); }}>
           I received Form CRS, Form ADV Parts 2A and 2B, and the Privacy Notice.
         </Check>
         {err("acknowledged") && <span className="ob-err" style={{ marginBottom: 14 }}>{err("acknowledged")}</span>}
@@ -95,7 +100,7 @@ export function DocsStep({ o, set, err }: Props) {
             <div className="ob-sig">{o.signatureName}</div>
             <div className="ob-sig-meta">
               <span>✓ Signed electronically · {stamp(o.signedAt)}</span>
-              <button type="button" onClick={() => { set({ signedAt: "", signatureName: "" }); setTyped(""); }}>Undo</button>
+              <button type="button" onClick={() => { set({ signedAt: "", signatureName: "" }); setTyped(""); log("signature_withdrawn", { doc_id: "client_agreement", doc_version: AGREEMENT_VERSION }); }}>Undo</button>
             </div>
             {couple && (
               <div className="ob-note" style={{ margin: "12px 0 0" }}>
