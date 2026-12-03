@@ -5,7 +5,9 @@ The owner is not a developer: explain changes in plain language, go step by step
 
 ## Stack
 - Next.js (App Router, TypeScript), plain CSS in `app/globals.css` (no Tailwind)
-- Planned: Supabase (auth, Postgres, storage), Vercel hosting, Stripe, e-signature, scheduling
+- Planned: Supabase (auth, Postgres, storage), Vercel hosting, e-signature
+- Billing: Stripe Billing, pay-as-you-go plan (0.7% of billing volume, plus Stripe's card/ACH processing fees), monthly subscription
+- Email, calendar, and video: Google Workspace. Clients email their planner directly; video meetings are booked through the planner's Google Calendar booking link (Google Meet)
 
 ## Brand (keep exactly)
 - Colors: ink #122B2A, teal #0E5E5A (primary), teal hover #0B4B48, gold #D9A441 (accent), mint #8DBFB9, ivory #F6F3EC (background), muted #5C6B69
@@ -21,6 +23,12 @@ The owner is not a developer: explain changes in plain language, go step by step
 - Plan horizon: age 90 for both spouses. Retirement spending is monthly, today's dollars.
 - Social Security included by default for each spouse; client can opt out.
 - Compliance placeholders are marked "[Placeholder: ...]". Don't remove them without the owner's say.
+
+## Client app (future build notes)
+- Left sidebar (Overview, Goals, Retirement, Accounts, Investments, Taxes, Insurance & estate, Next steps): each item opens its own deeper page (e.g., click Goals, then a single goal for detail). The website's sample plan (`/sample-plan`, John & Jane Sample) just scrolls to sections; that's fine for the demo.
+- Goals come before Retirement in the sidebar.
+- No in-app secure messaging: clients use email. No Need/Want/Wish goal priorities.
+- Once the real app exists, the website demo should become the real app logged into a John & Jane Sample test account.
 
 ## Data and security
 - Client financial data is sensitive (SEC Regulation S-P). Use test data only until the owner confirms a security review.

@@ -17,16 +17,18 @@ const NAV = [
   { id: "next", label: "Next steps" },
 ];
 
-// Balance sheet
-const ASSETS = [
-  { group: "Banking", items: [["Joint checking", 18_000], ["High-yield savings", 62_000]] },
-  { group: "Retirement", items: [["John's 401(k)", 845_000], ["Jane's 403(b)", 312_000], ["John's Roth IRA", 96_000], ["Jane's Roth IRA", 74_000]] },
-  { group: "Investment", items: [["Joint brokerage (Altruist)", 410_000]] },
-  { group: "Real estate", items: [["Home", 650_000]] },
-] as const;
-const DEBTS = [["Mortgage", 168_000], ["Auto loan", 14_000]] as const;
-const totalAssets = ASSETS.reduce((s, g) => s + g.items.reduce((t, [, v]) => t + v, 0), 0);
-const totalDebts = DEBTS.reduce((s, [, v]) => s + v, 0);
+// Balance sheet: [account, owner, balance]
+type Row = readonly [string, string, number];
+const ASSETS: { group: string; items: Row[] }[] = [
+  { group: "Banking", items: [["Checking", "Joint", 18_000], ["High-yield savings", "Joint", 62_000]] },
+  { group: "Retirement accounts", items: [["401(k)", "John", 845_000], ["403(b)", "Jane", 312_000], ["Roth IRA", "John", 96_000], ["Roth IRA", "Jane", 74_000]] },
+  { group: "Investment accounts", items: [["Brokerage (Altruist)", "Joint", 410_000]] },
+  { group: "Real estate", items: [["Home", "Joint", 650_000]] },
+];
+const DEBTS: Row[] = [["Mortgage", "Joint", 168_000]];
+const sum = (rows: Row[]) => rows.reduce((t, r) => t + r[2], 0);
+const totalAssets = ASSETS.reduce((t, g) => t + sum(g.items), 0);
+const totalDebts = sum(DEBTS);
 const netWorth = totalAssets - totalDebts;
 
 // Investments: the next several years of withdrawals in bonds, the rest in stocks
@@ -130,26 +132,30 @@ export default function SampleClient() {
           </Section>
 
           <Section id="accounts" title="Accounts" sub="Your balance sheet, kept up to date.">
-            <div className="sp-bs">
-              <div className="am-panel">
-                <div className="am-ph-row"><div className="am-ph">What you own</div><b className="sp-sum">{usd(totalAssets)}</b></div>
-                {ASSETS.map((g) => (
-                  <div key={g.group} className="sp-grp">
-                    <div className="sp-grp-h">{g.group}</div>
-                    {g.items.map(([n, v]) => <div key={n} className="sp-row"><span>{n}</span><span>{usd(v)}</span></div>)}
-                  </div>
+            <div className="bs-eq">
+              <div><small>What you own</small><b>{usd(totalAssets)}</b></div>
+              <span className="bs-op">−</span>
+              <div><small>What you owe</small><b>{usd(totalDebts)}</b></div>
+              <span className="bs-op">=</span>
+              <div className="bs-nw"><small>Net worth</small><b>{usd(netWorth)}</b></div>
+            </div>
+
+            <div className="bs-label">What you own</div>
+            {ASSETS.map((g) => (
+              <div key={g.group} className="bs-grp">
+                <div className="bs-grp-h"><span>{g.group}</span><b>{usd(sum(g.items))}</b></div>
+                {g.items.map(([n, o, v]) => (
+                  <div key={n + o} className="bs-row"><span>{n}</span><em>{o}</em><span>{usd(v)}</span></div>
                 ))}
               </div>
-              <div>
-                <div className="am-panel">
-                  <div className="am-ph-row"><div className="am-ph">What you owe</div><b className="sp-sum">{usd(totalDebts)}</b></div>
-                  {DEBTS.map(([n, v]) => <div key={n} className="sp-row"><span>{n}</span><span>{usd(v)}</span></div>)}
-                </div>
-                <div className="sp-nw">
-                  <small>Net worth</small>
-                  <b>{usd(netWorth)}</b>
-                </div>
-              </div>
+            ))}
+
+            <div className="bs-label">What you owe</div>
+            <div className="bs-grp owe">
+              <div className="bs-grp-h"><span>Debts</span><b>{usd(totalDebts)}</b></div>
+              {DEBTS.map(([n, o, v]) => (
+                <div key={n} className="bs-row"><span>{n}</span><em>{o}</em><span>{usd(v)}</span></div>
+              ))}
             </div>
           </Section>
 
