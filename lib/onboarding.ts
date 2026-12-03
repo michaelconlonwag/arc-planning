@@ -41,6 +41,16 @@ export type Onboarding = {
   dependents: Dependent[];
   filingStatus: string;
   heardFrom: string;
+  // Step 4: documents and signature
+  eDelivery: boolean;
+  viewed: Record<string, string>; // doc id -> time first opened
+  acknowledged: boolean;
+  signatureName: string;
+  signedAt: string;
+  // Step 5: first month
+  payMethod: "ach" | "card" | "";
+  laterFrom: "same" | "altruist";
+  paidAt: string;
 };
 
 export const emptyPerson = (): Person => ({
@@ -50,7 +60,12 @@ export const emptyPerson = (): Person => ({
 export const emptyOnboarding = (): Onboarding => ({
   you: emptyPerson(), password: "", phone: "", street: "", unit: "", city: "", state: "", zip: "",
   maritalStatus: "", household: "single", spouse: emptyPerson(), dependents: [], filingStatus: "", heardFrom: "",
+  eDelivery: false, viewed: {}, acknowledged: false, signatureName: "", signedAt: "",
+  payMethod: "", laterFrom: "same", paidAt: "",
 });
+
+export const fullName = (p: Person) => `${p.firstName.trim()} ${p.lastName.trim()}`.trim();
+export const sameName = (a: string, b: string) => a.trim().replace(/\s+/g, " ").toLowerCase() === b.trim().replace(/\s+/g, " ").toLowerCase();
 
 export const STATES = [
   "AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN",
@@ -151,6 +166,16 @@ export function checkStep(step: number, o: Onboarding): Errors {
       }
     }
     req("filingStatus", o.filingStatus, "Choose one");
+  }
+  if (step === 3) {
+    if (!o.eDelivery) e.eDelivery = "Please agree to receive documents electronically";
+    if (!o.acknowledged) e.acknowledged = "Please confirm you received these documents";
+    if (!o.signedAt) e.signature = "Please sign your client agreement";
+  }
+
+  if (step === 4) {
+    if (!o.payMethod) e.payMethod = "Choose how to pay";
+    else if (!o.paidAt) e.pay = "Complete your first payment";
   }
   return e;
 }

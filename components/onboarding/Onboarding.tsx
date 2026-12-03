@@ -2,18 +2,24 @@
 // Get started: client-driven sign-up, one step at a time.
 // TEST MODE: nothing typed here is saved or sent anywhere yet.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   STEPS, STATES, MARITAL, FILING, EMPLOYMENT, HEARD, type Onboarding, type Person, type Errors,
   emptyOnboarding, emptyPerson, checkStep, formatMoney, formatPhone, formatDate, digits,
 } from "@/lib/onboarding";
+import { DocsStep, PayStep } from "./Steps45";
 
-const BUILT = 3; // steps 1–3 are built; 4–7 come next
+const BUILT = 5; // steps 1–5 are built; 6–7 come next
 
 export default function OnboardingFlow() {
   const [step, setStep] = useState(0);
   const [o, setO] = useState<Onboarding>(emptyOnboarding);
   const [errors, setErrors] = useState<Errors>({});
+
+  // Once errors are showing, re-check as the client fixes things so messages clear right away.
+  useEffect(() => {
+    setErrors((prev) => (Object.keys(prev).length ? checkStep(step, o) : prev));
+  }, [o, step]);
 
   const set = (patch: Partial<Onboarding>) => setO((prev) => ({ ...prev, ...patch }));
   const setPerson = (who: "you" | "spouse", patch: Partial<Person>) =>
@@ -140,6 +146,26 @@ export default function OnboardingFlow() {
           </section>
         )}
 
+        {step === 3 && (
+          <section>
+            <div className="eyebrow">Documents and signature</div>
+            <h1>The fine print, made simple.</h1>
+            <p className="ob-sub">Review our disclosures, then sign your agreement. It takes about five minutes.</p>
+            <DocsStep o={o} set={set} err={err} />
+            <Nav back={() => go(2)} next={next} />
+          </section>
+        )}
+
+        {step === 4 && (
+          <section>
+            <div className="eyebrow">Your first month</div>
+            <h1>Start your plan.</h1>
+            <p className="ob-sub">One flat price, everything included.</p>
+            <PayStep o={o} set={set} err={err} />
+            <Nav back={o.paidAt ? undefined : () => go(3)} next={o.paidAt ? next : undefined} />
+          </section>
+        )}
+
         {step >= BUILT && (
           <section>
             <div className="eyebrow">Nice work, {o.you.firstName || "there"}</div>
@@ -156,7 +182,6 @@ export default function OnboardingFlow() {
                 </li>
               ))}
             </ol>
-            <Nav back={() => go(2)} />
           </section>
         )}
       </main>
