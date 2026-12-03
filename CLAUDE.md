@@ -35,6 +35,7 @@ The owner is not a developer: explain changes in plain language, go step by step
 ## Onboarding (Get started, `/get-started`)
 - Steps: 1 Create account, 2 About you (household), 3 Work and income, 4 Documents (Form CRS, ADV 2A/2B, privacy notice acknowledged with timestamp and version; e-sign client agreement; e-delivery consent), 5 Pay first month (Stripe), 6 Financial picture, 7 Book first meeting.
 - Saving: `onboarding` table (one row per client, JSON answers, never the password) and append-only `consent_log` (document opened, e-delivery consent, acknowledgment, signature). Setup SQL in `supabase/schema.sql` (run in Supabase SQL Editor). Row-level security: clients see only their own rows. Falls back to practice mode (no saving) if Supabase can't be reached.
+- Email confirmation is OFF in Supabase for now (owner's choice). Before launch: branded email templates (confirm, password reset, spouse invite) sent through custom SMTP from Google Workspace, then turn confirmation back on. The flow already handles both.
 - Never collect or store SSNs. Altruist collects them in its own account-opening flow.
 - Net worth and investable assets come from the financial picture, never asked directly.
 
