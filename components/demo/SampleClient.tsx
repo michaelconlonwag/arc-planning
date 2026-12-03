@@ -18,15 +18,16 @@ const NAV = [
 ];
 
 // Balance sheet: [account, owner, balance]
-type Row = readonly [string, string, number];
+// [account, institution, owner, balance]; real estate and debts have no institution
+type Row = readonly [string, string, string, number];
 const ASSETS: { group: string; items: Row[] }[] = [
-  { group: "Banking", items: [["Checking", "Joint", 18_000], ["High-yield savings", "Joint", 62_000]] },
-  { group: "Retirement accounts", items: [["401(k)", "John", 845_000], ["403(b)", "Jane", 312_000], ["Roth IRA", "John", 96_000], ["Roth IRA", "Jane", 74_000]] },
-  { group: "Investment accounts", items: [["Brokerage (Altruist)", "Joint", 410_000]] },
-  { group: "Real estate", items: [["Home", "Joint", 650_000]] },
+  { group: "Banking", items: [["Checking", "Chase", "Joint", 18_000], ["High-yield savings", "Ally", "Joint", 62_000]] },
+  { group: "Retirement accounts", items: [["401(k)", "Fidelity", "John", 845_000], ["403(b)", "TIAA", "Jane", 312_000], ["Roth IRA", "Altruist", "John", 96_000], ["Roth IRA", "Altruist", "Jane", 74_000]] },
+  { group: "Investment accounts", items: [["Brokerage", "Altruist", "Joint", 410_000]] },
+  { group: "Real estate", items: [["Home", "", "Joint", 650_000]] },
 ];
-const DEBTS: Row[] = [["Mortgage", "Joint", 168_000]];
-const sum = (rows: Row[]) => rows.reduce((t, r) => t + r[2], 0);
+const DEBTS: Row[] = [["Mortgage", "", "Joint", 168_000]];
+const sum = (rows: Row[]) => rows.reduce((t, r) => t + r[3], 0);
 const totalAssets = ASSETS.reduce((t, g) => t + sum(g.items), 0);
 const totalDebts = sum(DEBTS);
 const netWorth = totalAssets - totalDebts;
@@ -79,7 +80,7 @@ export default function SampleClient() {
         <div className="sp-main">
           <Section id="overview" title="Good morning, John & Jane">
             <div className="am-stats">
-              <div><small>Net worth</small><b>{usd(netWorth)}</b><span className="up">+$18,400 this month</span></div>
+              <div><small>Net worth</small><b>{usd(netWorth)}</b><span className="up">+$164,300 YTD</span></div>
               <div><small>Retirement in 2030</small><b>On track</b><span>Spending covered through 90</span></div>
               <div><small>Goals</small><b>5 of 6 on pace</b><span>Emma&apos;s home gift needs a boost</span></div>
               <div><small>Next meeting</small><b>Jan 14</b><span>Annual plan refresh</span></div>
@@ -128,7 +129,7 @@ export default function SampleClient() {
             <div className="sp-facts">
               <div><small>Spending</small><b>$8,300 / mo</b><span>Today&apos;s dollars</span></div>
               <div><small>Social Security</small><b>Both at 67</b><span>$3,500 a month combined</span></div>
-              <div><small>Part-time work</small><b>Through 64</b><span>John, about $1,700 a month</span></div>
+              <div><small>Projected portfolio at retirement</small><b>$2,120,000</b><span>In 2030, in today&apos;s dollars</span></div>
             </div>
           </Section>
 
@@ -145,8 +146,8 @@ export default function SampleClient() {
             {ASSETS.map((g) => (
               <div key={g.group} className="bs-grp">
                 <div className="bs-grp-h"><span>{g.group}</span><b>{usd(sum(g.items))}</b></div>
-                {g.items.map(([n, o, v]) => (
-                  <div key={n + o} className="bs-row"><span>{n}</span><em>{o}</em><span>{usd(v)}</span></div>
+                {g.items.map(([n, inst, o, v]) => (
+                  <div key={n + o} className="bs-row"><span>{n}</span><em>{inst}</em><em>{o}</em><span>{usd(v)}</span></div>
                 ))}
               </div>
             ))}
@@ -154,8 +155,8 @@ export default function SampleClient() {
             <div className="bs-label">What you owe</div>
             <div className="bs-grp owe">
               <div className="bs-grp-h"><span>Debts</span><b>{usd(totalDebts)}</b></div>
-              {DEBTS.map(([n, o, v]) => (
-                <div key={n} className="bs-row"><span>{n}</span><em>{o}</em><span>{usd(v)}</span></div>
+              {DEBTS.map(([n, inst, o, v]) => (
+                <div key={n} className="bs-row"><span>{n}</span><em>{inst}</em><em>{o}</em><span>{usd(v)}</span></div>
               ))}
             </div>
           </Section>
